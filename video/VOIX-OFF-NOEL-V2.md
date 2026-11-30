@@ -67,3 +67,30 @@ Limite : c'est une voix de synthèse. La prosodie est correcte et souriante, mai
 n'égale pas une comédienne. Pour une diffusion payante, mieux vaut enregistrer ce même
 texte en studio : les départs et les silences sont déjà fixés, il suffit de remplacer
 les fichiers `public/noel2/audio/n1…n5.wav`.
+
+## Ce qui change par rapport à la V1
+
+| V1 | V2 |
+| --- | --- |
+| Diaporama de photos dans des cadres dorés, enchaînés par des volets | Un seul lieu continu, l'atelier, que la caméra traverse sans coupe |
+| Ouverture sur un grand gâteau et « Décembre est là » | Ouverture dans la nuit : grelot, enveloppe « Pour vous », la machine s'éveille |
+| Apparitions en fondu et en zoom | Chaque objet arrive par un mécanisme : tapis, portique, bras, couvercle, plateforme, portes |
+| Mouvements interpolés | Inertie (accélération et freinage), ressorts, oscillations amorties, caméra qui suit avec retard |
+| Effets sonores génériques | Un bruitage par geste, calé à l'image près sur `cues.json` |
+| Musique festive du début à la fin | Mystère, puis joie, puis chaleur et résolution douce, sans fin abrupte |
+| Voix presque continue | Voix plus rare, qui respire et laisse parler les gestes ; 30 prises mesurées |
+| Fin sur une carte | Fin sur un vrai moment : le cadeau arrive sur la table, les bougies s'allument, puis le logo |
+
+## Limites connues
+
+- **Voix de synthèse** : elle est naturelle et souriante, mais reste en dessous d'une
+  comédienne. Il reste par endroits une légère régularité de rythme. Pour une campagne
+  sponsorisée, il est recommandé d'enregistrer ce texte en studio.
+- **Pas de glaçage réel animé** : les cupcakes sont garnis par une révélation (masque).
+  On ne modifie pas la photo, conformément à la consigne de fidélité.
+- **Vue de dessus stylisée** : les photos sont des prises de vue réelles en légère
+  plongée, posées sur des plateaux vus du dessus. On assume ce parti pris de miniature.
+- **Coffret** : il est dessiné d'après le vrai coffret La Marilyn (blanc, logo, ruban
+  violet). Ce n'est pas une photo.
+- **Format** : seul le 9:16 est produit, comme demandé. Le monde est conçu pour une
+  largeur de 1080 px ; un 16:9 demanderait de recadrer la caméra.

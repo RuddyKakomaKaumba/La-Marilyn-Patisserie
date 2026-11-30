@@ -3,7 +3,7 @@
  * fête (image réelle du film), avec le titre et le logo.
  */
 import React from "react";
-import { AbsoluteFill, Freeze } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { Logo } from "../components/Logo";
 import { SANS, SERIF } from "../fonts";
 import { Scene } from "./Film";
@@ -12,9 +12,7 @@ export const COVER_FRAME = 1150;
 
 export const CouvertureNoelV2: React.FC = () => (
   <AbsoluteFill>
-    <Freeze frame={COVER_FRAME}>
-      <Scene cover />
-    </Freeze>
+    <Scene cover at={COVER_FRAME} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,4,6,0.85) 0%, rgba(20,4,6,0.35) 26%, rgba(20,4,6,0) 40%, rgba(20,4,6,0) 64%, rgba(20,4,6,0.85) 80%, rgba(20,4,6,0.95) 100%)" }} />
     <div style={{ position: "absolute", top: 190, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <Logo size={230} frame={200} at={0} />

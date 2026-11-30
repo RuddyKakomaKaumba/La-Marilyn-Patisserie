@@ -460,7 +460,7 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ position: "absolute", top: 200, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <Logo size={290} frame={f} at={C.logo} />
       </div>
-      <div style={{ position: "absolute", top: 1360, left: 90, right: 90, textAlign: "center" }}>
+      <div style={{ position: "absolute", top: 1290, left: 90, right: 90, textAlign: "center" }}>
         <div style={{ ...fade(a), fontFamily: SERIF, fontStyle: "italic", fontSize: 50, lineHeight: 1.15, color: "#fbf1de" }}>Pour les fêtes, partagez la gourmandise.</div>
         <div style={{ ...fade(b), marginTop: 26, fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: "0.34em", color: "#e7c47e" }}>LA MARILYN</div>
         <div style={{ ...fade(b + 4), marginTop: 6, fontFamily: SANS, fontSize: 21, letterSpacing: "0.42em", color: "rgba(251,241,222,0.75)" }}>L’ART DU GÂTEAU</div>
@@ -473,8 +473,9 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
 
 /* ================================================================= film */
 
-export const Scene: React.FC<{ cover?: boolean }> = ({ cover }) => {
-  const f = useCurrentFrame();
+export const Scene: React.FC<{ cover?: boolean; at?: number }> = ({ cover, at }) => {
+  const current = useCurrentFrame();
+  const f = at ?? current;
   const cam = camera(f);
   const tray = heroTray(f);
   const env = envelope(f);
