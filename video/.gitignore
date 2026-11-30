@@ -7,3 +7,5 @@ __pycache__
 exports/tutoriel/*.wav
 exports/tutoriel/*.png
 exports/noel/*.wav
+exports/noel-v2/*.mp4
+exports/noel-v2/*.wav

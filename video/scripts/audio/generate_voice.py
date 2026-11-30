@@ -44,17 +44,22 @@ def takes(out, only=None):
     for line in CFG["lines"]:
         if only and line["id"] != only:
             continue
-        for seed in line.get("seeds", CFG["seeds"]):
-            torch.manual_seed(seed)
-            wav = model.generate(
-                line.get("say", line["text"]),
-                language_id=CFG["language"],
-                audio_prompt_path=ref,
-                exaggeration=CFG["exaggeration"],
-                cfg_weight=CFG["cfg_weight"],
-            )
-            ta.save(os.path.join(out, f"{line['id']}-{seed}.wav"), wav, model.sr)
-            print(line["id"], seed, round(wav.shape[-1] / model.sr, 2), "s", flush=True)
+        # Variantes d'interprétation (réglages) : chaque prise est nommée
+        # <id>-<variante>-<graine>.wav ; sans variantes, <id>-<graine>.wav.
+        variants = CFG.get("variants") or [{"name": None, "exaggeration": CFG["exaggeration"], "cfg_weight": CFG["cfg_weight"]}]
+        for v in variants:
+            for seed in line.get("seeds", CFG["seeds"]):
+                torch.manual_seed(seed)
+                wav = model.generate(
+                    line.get("say", line["text"]),
+                    language_id=CFG["language"],
+                    audio_prompt_path=ref,
+                    exaggeration=v["exaggeration"],
+                    cfg_weight=v["cfg_weight"],
+                )
+                name = f"{line['id']}-{v['name']}-{seed}" if v["name"] else f"{line['id']}-{seed}"
+                ta.save(os.path.join(out, name + ".wav"), wav, model.sr)
+                print(name, round(wav.shape[-1] / model.sr, 2), "s", flush=True)
 
 
 def plain(text):

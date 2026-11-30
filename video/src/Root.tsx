@@ -9,6 +9,9 @@ import { DURATION as TUTO_DURATION } from "./tutoriel/timeline";
 import { Noel, NoelVoix } from "./noel/Noel";
 import { CouvertureNoel } from "./noel/Cover";
 import { DURATION as NOEL_DURATION } from "./noel/timeline";
+import { NoelV2, NoelV2Voix } from "./noel2/Film";
+import { CouvertureNoelV2 } from "./noel2/Cover";
+import { DURATION as NOEL2_DURATION } from "./noel2/cues";
 
 export const Root: React.FC = () => (
   <>
@@ -23,5 +26,9 @@ export const Root: React.FC = () => (
     <Composition id="NoelVertical" component={Noel} durationInFrames={NOEL_DURATION} fps={FPS} width={1080} height={1920} />
     <Composition id="NoelVoix" component={NoelVoix} durationInFrames={NOEL_DURATION} fps={FPS} width={1080} height={1920} />
     <Still id="CouvertureNoel" component={CouvertureNoel} width={1080} height={1920} />
+    {/* Film de Noël 2026, V2 « L'atelier des petites attentions » */}
+    <Composition id="NoelV2Vertical" component={NoelV2} durationInFrames={NOEL2_DURATION} fps={FPS} width={1080} height={1920} />
+    <Composition id="NoelV2Voix" component={NoelV2Voix} durationInFrames={NOEL2_DURATION} fps={FPS} width={1080} height={1920} />
+    <Still id="CouvertureNoelV2" component={CouvertureNoelV2} width={1080} height={1920} />
   </>
 );

@@ -1,0 +1,28 @@
+{
+  "engine": "chatterbox-multilingual",
+  "reference": "reference-timbre.wav",
+  "language": "fr",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "seeds": [7, 23],
+  "variants": [
+    { "name": "pose", "exaggeration": 0.45, "cfg_weight": 0.5 },
+    { "name": "chaleureux", "exaggeration": 0.6, "cfg_weight": 0.38 },
+    { "name": "expressif", "exaggeration": 0.75, "cfg_weight": 0.3 }
+  ],
+  "out_dir": "public/noel2/audio",
+  "durations_file": "../../src/noel2/data/voix.json",
+  "word_timings": true,
+  "note": "Film de Noël V2 « L'atelier des petites attentions ». « say » : Marilyn s'écrit « Mariline », comme on le prononce.",
+  "lines": [
+    { "id": "n1", "text": "Vous savez ce qu’on préfère, en décembre ?" },
+    { "id": "n2", "text": "Préparer ces petites attentions… qui font tellement plaisir." },
+    { "id": "n3", "text": "Un peu de douceur, beaucoup de gourmandise… et surtout, de belles choses à partager." },
+    { "id": "n4", "text": "Alors, pour Noël et le Nouvel An, faites plaisir à ceux que vous aimez." },
+    {
+      "id": "n5",
+      "text": "Préparez vos commandes : La Marilyn s’occupe de la touche gourmande.",
+      "say": "Préparez vos commandes : La Mariline s’occupe de la touche gourmande."
+    }
+  ]
+}

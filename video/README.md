@@ -281,3 +281,63 @@ scripts/noel/          prepare.py, build_music.py, capture-site-festif.cjs, voic
 | Musique et effets | Composition originale (mélodie et harmonie écrites pour le film, aucun chant existant), synthétisée par `scripts/noel/build_music.py` | Œuvre du projet |
 | Voix off | Chatterbox Multilingual (MIT), timbre de la voix retenue (corpus UPMC, CC BY-SA 4.0) | Usage commercial autorisé |
 | Typographies | Newsreader, DM Sans | SIL Open Font License |
+
+# Film de Noël 2026 — V2 « L'atelier des petites attentions »
+
+Cette refonte complète remplace la V1 comme proposition principale. La V1 reste intacte
+(`src/noel`, `exports/noel`) et sert de référence. Elle est aussi sauvegardée sur la
+branche `claude/noel-2026-v1`.
+
+Le film est un plan-séquence de 45 s dans un atelier miniature vu de dessus. La caméra
+suit le plateau de cupcakes, qui va du four jusqu'à la table de fête. Le storyboard et le
+script sont dans [`VOIX-OFF-NOEL-V2.md`](./VOIX-OFF-NOEL-V2.md).
+
+## Livrables (`exports/noel-v2/`)
+
+| Fichier | Contenu | Dans Git |
+| --- | --- | --- |
+| `la-marilyn-noel-2026-v2-vertical.mp4` | 1080 × 1920, 30 i/s, 45 s, H.264 + AAC (−14 LUFS) | non (volumineux, transmis à part) |
+| `la-marilyn-noel-2026-v2-voix-off.wav` / `.flac` | Voix seule, calée sur la vidéo | FLAC seulement |
+| `la-marilyn-noel-2026-v2-couverture.jpg` | Vignette festive | oui |
+
+## Commandes
+
+```bash
+npm run noelv2:apercu       # planche de douze images
+npm run noelv2:render       # vidéo finale
+npm run noelv2:voix         # voix seule
+npm run noelv2:couverture   # vignette
+npm run noelv2:son          # musique + bruitages de l'atelier (calés sur data/cues.json)
+npm run noelv2:prises       # 30 prises de voix (3 réglages × 2 graines)
+npm run noelv2:voix-labo    # mesure des prises, choix, respirations, voix.json
+```
+
+## Organisation
+
+```
+src/noel2/
+├─ Film.tsx          composition : décor, postes, caméra, lumière, sous-titres, clap de fin, son
+├─ world.ts          plan de l'atelier (repère du monde) et trajectoires : plateau, coffret,
+│                    assiette, bras, caméra inertielle
+├─ physics.ts        travel (accélération/freinage), settle (oscillation amortie),
+│                    spring (ressort), spin (montée en régime), follow (poursuite amortie)
+├─ cues.ts + data/cues.json   chaque événement en images, source commune de l'image et du son
+├─ data/voix.json    départs et durées des répliques, mots horodatés (écrit par voice_lab.py)
+├─ draw/Mech.tsx     engrenages, tapis, rails, carters rivetés, lampes, guirlandes, paillettes
+├─ draw/Things.tsx   plateaux et assiettes (photos réelles), enveloppe, coffret 3D, rubans, étiquette
+└─ Cover.tsx         vignette
+scripts/noel2/       build_audio.py (musique + atelier), voiceover.json, voice_lab.py, rapport-voix.md
+public/noel2/audio/  musique.wav, atelier.wav, n1…n5.wav
+```
+
+Pour changer un instant, modifiez `data/cues.json`, puis relancez `npm run noelv2:son`. Ainsi
+l'image et les bruitages restent synchrones.
+
+## Fidélité aux produits
+
+Les gourmandises sont les photographies réelles du site : fournée de cupcakes,
+mini-cupcakes, mini moelleux, mini-burgers, pilis, velvet et écrin garni. Elles sont
+posées telles quelles sur des plateaux ou des assiettes. Aucune n'est déformée,
+recolorée ou redécorée. Le décor des cupcakes n'est pas simulé : le chariot du portique
+révèle, par un masque, la photo des mini-cupcakes garnis par-dessus celle de la fournée.
+Le site n'apparaît pas dans le film.
