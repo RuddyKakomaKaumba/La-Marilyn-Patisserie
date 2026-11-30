@@ -1,0 +1,134 @@
+{
+  "noir-or": {
+    "file": "noir-or.webp",
+    "width": 1014,
+    "height": 1200,
+    "source": "creations/gateau-noir-or-fleurs-roses.webp"
+  },
+  "blanc-or": {
+    "file": "blanc-or.webp",
+    "width": 720,
+    "height": 900,
+    "source": "creations/gateau-blanc-or-31.webp"
+  },
+  "turquoise": {
+    "file": "turquoise.webp",
+    "width": 798,
+    "height": 997,
+    "source": "creations/gateau-trois-etages-turquoise-argent.webp"
+  },
+  "floral": {
+    "file": "floral.webp",
+    "width": 660,
+    "height": 825,
+    "source": "creations/gateau-floral-roses-macarons.webp"
+  },
+  "piece-montee": {
+    "file": "piece-montee.jpg",
+    "width": 848,
+    "height": 1264,
+    "source": "galerie/piece-montee-bleu-argent.jpg"
+  },
+  "emmenagement": {
+    "file": "emmenagement.webp",
+    "width": 900,
+    "height": 1114,
+    "source": "creations/gateau-bon-emmenagement-maman.webp"
+  },
+  "velvet": {
+    "file": "velvet.webp",
+    "width": 960,
+    "height": 1200,
+    "source": "patisseries/velvet-cake-la-marilyn.webp"
+  },
+  "moelleux": {
+    "file": "moelleux.webp",
+    "width": 789,
+    "height": 1200,
+    "source": "patisseries/moelleux-au-chocolat-la-marilyn.webp"
+  },
+  "praline": {
+    "file": "praline.webp",
+    "width": 1000,
+    "height": 776,
+    "source": "patisseries/cake-praline-chocolat-la-marilyn.webp"
+  },
+  "marbre": {
+    "file": "marbre.webp",
+    "width": 1000,
+    "height": 896,
+    "source": "patisseries/cake-marbre-chocolat-la-marilyn.webp"
+  },
+  "renverse": {
+    "file": "renverse.webp",
+    "width": 960,
+    "height": 1200,
+    "source": "patisseries/renverse-ananas-la-marilyn.webp"
+  },
+  "mini-cupcakes": {
+    "file": "mini-cupcakes.webp",
+    "width": 1095,
+    "height": 1200,
+    "source": "mignardises/mini-cupcakes-la-marilyn.webp"
+  },
+  "mini-burgers": {
+    "file": "mini-burgers.webp",
+    "width": 1000,
+    "height": 1175,
+    "source": "mignardises/mini-burgers-la-marilyn.webp"
+  },
+  "mini-moelleux": {
+    "file": "mini-moelleux.webp",
+    "width": 1200,
+    "height": 1138,
+    "source": "mignardises/mini-moelleux-au-chocolat-la-marilyn.webp"
+  },
+  "pilis": {
+    "file": "pilis.webp",
+    "width": 1000,
+    "height": 962,
+    "source": "mignardises/pilis-pilis-la-marilyn.webp"
+  },
+  "suzette": {
+    "file": "suzette.webp",
+    "width": 960,
+    "height": 1200,
+    "source": "crepes/crepes-suzette-la-marilyn.webp"
+  },
+  "cupcakes-four": {
+    "file": "cupcakes-four.webp",
+    "width": 1170,
+    "height": 982,
+    "source": "galerie/fournee-cupcakes.webp"
+  },
+  "ecrin-ferme": {
+    "file": "ecrin-ferme.webp",
+    "width": 810,
+    "height": 780,
+    "source": "ecrin/ecrin-gourmand-ferme.webp"
+  },
+  "ecrin-ouvert": {
+    "file": "ecrin-ouvert.webp",
+    "width": 902,
+    "height": 1080,
+    "source": "ecrin/ecrin-gourmand-ouvert.webp"
+  },
+  "ecrin-garni": {
+    "file": "ecrin-garni.webp",
+    "width": 800,
+    "height": 1067,
+    "source": "ecrin/ecrin-gourmand-garni.webp"
+  },
+  "ecrin-gateau": {
+    "file": "ecrin-gateau.webp",
+    "width": 800,
+    "height": 992,
+    "source": "ecrin/ecrin-gourmand-gateau-emmenagement.webp"
+  },
+  "buffet": {
+    "file": "buffet.webp",
+    "width": 960,
+    "height": 1200,
+    "source": "buffet/buffet-gourmand-la-marilyn.webp"
+  }
+}

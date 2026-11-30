@@ -17,7 +17,13 @@
     "tutoriel:render": "remotion render src/index.ts TutorielVertical out/tutoriel-brut.mp4 && ffmpeg -y -i out/tutoriel-brut.mp4 -c:v copy -af \"volume=2.8dB,alimiter=limit=0.89:level=disabled\" -c:a aac -b:a 256k -movflags +faststart exports/tutoriel/la-marilyn-tutoriel-vertical.mp4",
     "tutoriel:voix": "remotion render src/index.ts TutorielVoix exports/tutoriel/la-marilyn-tutoriel-voix-off.wav --codec=wav --audio-codec=pcm-16",
     "tutoriel:couverture": "remotion still src/index.ts CouvertureTutoriel exports/tutoriel/la-marilyn-tutoriel-couverture.jpg --image-format=jpeg --jpeg-quality=92",
-    "tutoriel:apercu": "node scripts/preview.mjs TutorielVertical 0,200,520,900,1230,1600 0.35 && python3 scripts/sheet.py TutorielVertical out/apercu-tutoriel.jpg 6"
+    "tutoriel:apercu": "node scripts/preview.mjs TutorielVertical 0,200,520,900,1230,1600 0.35 && python3 scripts/sheet.py TutorielVertical out/apercu-tutoriel.jpg 6",
+    "noel:render": "remotion render src/index.ts NoelVertical out/noel-brut.mp4 && ffmpeg -y -i out/noel-brut.mp4 -c:v copy -af \"volume=2.0dB,alimiter=limit=0.89:level=disabled\" -c:a aac -b:a 256k -movflags +faststart exports/noel/la-marilyn-noel-2026-vertical.mp4",
+    "noel:voix": "remotion render src/index.ts NoelVoix exports/noel/la-marilyn-noel-2026-voix-off.wav --codec=wav --audio-codec=pcm-16",
+    "noel:couverture": "remotion still src/index.ts CouvertureNoel exports/noel/la-marilyn-noel-2026-couverture.jpg --image-format=jpeg --jpeg-quality=92",
+    "noel:musique": "python3 scripts/noel/build_music.py",
+    "noel:photos": "python3 scripts/noel/prepare.py",
+    "noel:apercu": "node scripts/preview.mjs NoelVertical 40,250,500,620,700,860,1040 0.35 && python3 scripts/sheet.py NoelVertical out/apercu-noel.jpg 7"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.542",

@@ -221,3 +221,63 @@ Ajuster le film :
 | Musique et effets | Afro-house à 120 BPM (grosse caisse, basse « log drum », congas, shakers, accords plaqués, marimba, compression au rythme de la grosse caisse), synthétisée par `scripts/tutoriel/build_music.py` (numpy, scipy), sans aucun échantillon tiers | Œuvre du projet |
 | Sous-titres | Texte du script, minutage par alignement sur les mots de la voix | |
 | QR code | segno | |
+
+---
+
+# Film de Noël 2026 « La magie des fêtes se partage »
+
+Publicité de fin d'année pour les créations de La Marilyn (pas pour le site).
+Même moteur Remotion, dossiers dédiés (`noel`).
+
+## Livrables (`exports/noel/`)
+
+| Fichier | Contenu |
+| --- | --- |
+| `la-marilyn-noel-2026-vertical.mp4` | 1080 × 1920, 30 i/s, 40 s, H.264 + AAC (−14 LUFS) : voix, musique, effets, sous-titres |
+| `la-marilyn-noel-2026-couverture.jpg` | Couverture Instagram Reels |
+| `la-marilyn-noel-2026-previsualisation.jpg` | Planche de 15 images clés, par séquence |
+| `la-marilyn-noel-2026-voix-off.flac` | Voix seule, calée sur la vidéo (`npm run noel:voix` produit le WAV) |
+| `la-marilyn-noel-2026-musique.flac` | Musique seule |
+
+Script : [`VOIX-OFF-NOEL.md`](./VOIX-OFF-NOEL.md).
+
+## Commandes
+
+```bash
+npm run studio            # prévisualisation interactive (NoelVertical)
+npm run noel:apercu       # planche de sept images, sans rendu complet
+npm run noel:render       # vidéo finale (−14 LUFS)
+npm run noel:voix         # voix seule
+npm run noel:couverture   # couverture Instagram
+npm run noel:musique      # musique et effets
+npm run noel:photos       # copie des photos retenues depuis le site
+```
+
+## Organisation
+
+```
+src/noel/
+├─ Noel.tsx            composition : scènes, sous-titres, son
+├─ timeline.ts         séquences (calées sur la musique, 120 BPM) et départs de la voix
+├─ layout.ts           zones du format vertical, jeu horizontal prêt pour le 16:9
+├─ palette.ts          rouge, vert sapin, or, champagne, crème, chocolat
+├─ scenes.tsx          les cinq séquences (SHOW_FESTIVE_SITE en tête du fichier)
+├─ Soundtrack.tsx      voix, musique atténuée sous la voix, effets
+├─ Cover.tsx           couverture
+└─ components/         Festive (bokeh, guirlande, flocons, étoiles, ruban,
+                       boules photo, cadres dorés) et Captions
+public/noel/           photos retenues, logo, captures du site festif, audio
+scripts/noel/          prepare.py, build_music.py, capture-site-festif.cjs, voiceover.json
+```
+
+## Ressources et droits
+
+| Élément | Origine | Droits |
+| --- | --- | --- |
+| Photographies | Vraies créations du site (`public/images`), sans retouche | Propriété de La Marilyn |
+| Logo | Fichier officiel du site | Propriété de La Marilyn |
+| Site (appel final) | Accueil de la version festive, branche `preview/edition-fetes-2026` | Propriété de La Marilyn |
+| Décors de Noël | Dessinés en code (bokeh, guirlande, flocons, rubans, boules) | Œuvre du projet |
+| Musique et effets | Composition originale (mélodie et harmonie écrites pour le film, aucun chant existant), synthétisée par `scripts/noel/build_music.py` | Œuvre du projet |
+| Voix off | Chatterbox Multilingual (MIT), timbre de la voix retenue (corpus UPMC, CC BY-SA 4.0) | Usage commercial autorisé |
+| Typographies | Newsreader, DM Sans | SIL Open Font License |

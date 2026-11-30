@@ -1,0 +1,32 @@
+{
+  "engine": "chatterbox-multilingual",
+  "reference": "reference-timbre.wav",
+  "language": "fr",
+  "exaggeration": 0.58,
+  "cfg_weight": 0.42,
+  "seeds": [3, 11, 19, 42],
+  "out_dir": "public/noel/audio",
+  "durations_file": "../../src/noel/data/voix.json",
+  "word_timings": true,
+  "note": "Film de Noël 2026. « say » est le texte envoyé à la synthèse : Marilyn s'y écrit « Mariline », comme on le prononce.",
+  "lines": [
+    { "id": "vo-1", "text": "Décembre est là, et avec lui, le plaisir de se retrouver." },
+    { "id": "vo-2", "text": "Les fêtes, ce sont ces moments que l’on partage, les sourires autour de la table et les petites attentions qui font plaisir." },
+    {
+      "id": "vo-3",
+      "text": "Pour Noël et le Nouvel An, La Marilyn accompagne vos plus beaux moments.",
+      "say": "Pour Noël et le Nouvel An, La Mariline accompagne vos plus beaux moments."
+    },
+    { "id": "vo-4", "text": "Des gâteaux, des douceurs à partager, et de jolies idées pour faire plaisir." },
+    {
+      "id": "vo-5",
+      "text": "Cette année, partagez la joie des fêtes avec La Marilyn.",
+      "say": "Cette année, partagez la joie des fêtes avec La Mariline."
+    },
+    {
+      "id": "vo-6",
+      "text": "La Marilyn, l’art du gâteau.",
+      "say": "La Mariline, l’art du gâteau."
+    }
+  ]
+}
