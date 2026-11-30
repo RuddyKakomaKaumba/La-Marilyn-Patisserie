@@ -9,6 +9,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, interpolate, random, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Logo } from "../components/Logo";
+import { QrCode } from "../components/QrCode";
 import { SANS, SERIF } from "../fonts";
 import { C, DURATION } from "./cues";
 import { settle, smooth, spin, spring, travel } from "./physics";
@@ -449,6 +450,40 @@ const Captions: React.FC<{ f: number }> = ({ f }) => (
   </>
 );
 
+/**
+ * Carte du QR code : elle glisse depuis le bas et se pose sur la table, devant
+ * le cadeau (ressort + légère rotation qui se stabilise). Le décor passe
+ * alors au second plan (flou de mise au point).
+ */
+const QR_SIZE = 350;
+const QrCard: React.FC<{ f: number }> = ({ f }) => {
+  const [a, b] = C.qrCard;
+  if (f < a) return null;
+  const k = spring(f, a, 26, 0.6);
+  const y = (1 - k) * 900;
+  const rot = (1 - k) * 9 + settle(f, b, 1.2, 12, 8);
+  const lift = Math.max(0, 1 - (f - a) / (b - a));
+  return (
+    <div style={{ position: "absolute", left: 540 - 250, top: 560, width: 500, transform: `translateY(${y}px) rotate(${rot}deg) scale(${1 + 0.05 * lift})` }}>
+      <div
+        style={{
+          padding: "26px 30px 30px",
+          borderRadius: 26,
+          background: "linear-gradient(160deg, #fffaf0 0%, #f3e6cc 100%)",
+          boxShadow: `0 0 0 3px #d9b56d, 0 0 0 9px rgba(255,250,240,0.9), 0 0 0 11px rgba(217,181,109,0.8), ${14 + 30 * lift}px ${24 + 40 * lift}px ${40 + 20 * lift}px rgba(10,2,2,0.6)`,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 33, letterSpacing: "0.07em", color: "#8a1c24", textTransform: "uppercase", whiteSpace: "nowrap", textAlign: "center" }}>Commandez maintenant</div>
+        <div style={{ marginTop: 6, marginBottom: 18, fontFamily: SERIF, fontStyle: "italic", fontSize: 26, color: "#6a4a2a", whiteSpace: "nowrap" }}>Scannez pour découvrir nos créations</div>
+        <QrCode size={QR_SIZE} reveal={clamp01((f - b + 4) / 18)} style={{ boxShadow: "inset 0 0 0 2px rgba(138,28,36,0.25)" }} />
+      </div>
+    </div>
+  );
+};
+
 /** Clap de fin : logo, accroche et invitation, dans la zone sûre. */
 const EndCard: React.FC<{ f: number }> = ({ f }) => {
   const [a, b, c] = C.cta;
@@ -460,12 +495,12 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ position: "absolute", top: 200, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <Logo size={290} frame={f} at={C.logo} />
       </div>
-      <div style={{ position: "absolute", top: 1290, left: 90, right: 90, textAlign: "center" }}>
+      <QrCard f={f} />
+      <div style={{ position: "absolute", top: 1300, left: 90, right: 90, textAlign: "center" }}>
         <div style={{ ...fade(a), fontFamily: SERIF, fontStyle: "italic", fontSize: 50, lineHeight: 1.15, color: "#fbf1de" }}>Pour les fêtes, partagez la gourmandise.</div>
         <div style={{ ...fade(b), marginTop: 26, fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: "0.34em", color: "#e7c47e" }}>LA MARILYN</div>
         <div style={{ ...fade(b + 4), marginTop: 6, fontFamily: SANS, fontSize: 21, letterSpacing: "0.42em", color: "rgba(251,241,222,0.75)" }}>L’ART DU GÂTEAU</div>
-        <div style={{ ...fade(c), marginTop: 28, display: "inline-block", padding: "14px 30px", borderRadius: 40, background: "linear-gradient(135deg, #f1d79a 0%, #c79a4e 100%)", fontFamily: SANS, fontWeight: 700, fontSize: 30, color: "#3a0b10", boxShadow: "0 10px 30px rgba(0,0,0,0.45)" }}>Préparez vos commandes</div>
-        <div style={{ ...fade(c + 8), marginTop: 18, fontFamily: SANS, fontSize: 27, color: "#fbf1de", letterSpacing: "0.02em" }}>la-marilyn-patisserie.vercel.app</div>
+        <div style={{ ...fade(c), marginTop: 22, fontFamily: SANS, fontSize: 27, color: "#fbf1de", letterSpacing: "0.02em" }}>la-marilyn-patisserie.vercel.app</div>
       </div>
     </AbsoluteFill>
   );
@@ -496,7 +531,7 @@ export const Scene: React.FC<{ cover?: boolean; at?: number }> = ({ cover, at })
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#120805", overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${540 - cam.x * cam.z}px, ${960 - cam.y * cam.z}px) scale(${cam.z})` }}>
+      <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${540 - cam.x * cam.z}px, ${960 - cam.y * cam.z}px) scale(${cam.z})`, filter: !cover && f > C.qrCard[0] ? `blur(${5 * ramp(f, C.qrCard[0], C.qrCard[1] + 10)}px)` : undefined }}>
         <Floor />
 
         {/* S1 */}
@@ -582,8 +617,6 @@ export const Scene: React.FC<{ cover?: boolean; at?: number }> = ({ cover, at })
 
       {!cover && <Captions f={f} />}
       {!cover && f >= C.logo - 30 && <EndCard f={f} />}
-      {/* Fondu final, doux */}
-      <AbsoluteFill style={{ backgroundColor: "#000", opacity: interpolate(f, [DURATION - 20, DURATION], [0, 1], { extrapolateLeft: "clamp" }), pointerEvents: "none" }} />
     </AbsoluteFill>
   );
 };

@@ -375,6 +375,10 @@ def build_atelier():
     for c in C["candles"]:
         add(out, candle(), sec(c))
     add(out, final_tinkle(), sec(C["logo"]))
+    # La carte du QR code glisse et se pose sur la table
+    add(out, paper_slide(sec(C["qrCard"][1] - C["qrCard"][0])) * 0.7, sec(C["qrCard"][0]))
+    add(out, thump(0.3), sec(C["qrCard"][1]))
+    add(out, tick(1.8, 0.5), sec(C["qrCard"][1]))
     out = out[: int(TOTAL * SR)]
     return out / np.abs(out).max() * 0.8
 
