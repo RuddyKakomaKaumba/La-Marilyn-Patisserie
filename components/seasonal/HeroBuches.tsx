@@ -192,7 +192,7 @@ export default function HeroBuches({ slides }: { slides: BucheSlide[] }) {
                   aria-label={`${i + 1} sur ${count} : ${slide.name}`}
                 >
                   <p className="display text-balance text-[clamp(2.4rem,10.5vw,3.4rem)] leading-[1] text-ivory sm:text-[3.75rem] lg:text-[4.5rem] xl:text-[5rem]">
-                    {slide.name}
+                    {slide.title}
                   </p>
                   <p className="mt-3 max-w-[24rem] text-[0.9375rem] leading-[1.5] text-ivory/80 md:mt-5 lg:text-base lg:leading-relaxed">
                     {slide.description}

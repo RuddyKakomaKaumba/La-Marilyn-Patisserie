@@ -514,6 +514,7 @@ type BucheInfo = {
   description: string;
   alt: string;
   heroAlt: string;
+  heroTitle: string;
   heroCta: string;
 };
 
@@ -543,6 +544,7 @@ const BUCHES_INFO: BucheInfo[] = [
     alt: "Bûche Écrin Vanillé & Coco nappée de crème vanille, rosaces, boules coco et éclats dorés",
     heroAlt:
       "Bûche Écrin Vanillé & Coco sur un plat blanc, entourée de décorations de Noël dorées",
+    heroTitle: "Douceur sous le sapin",
     heroCta: "Découvrir Écrin Vanillé & Coco",
   },
   {
@@ -555,6 +557,7 @@ const BUCHES_INFO: BucheInfo[] = [
     alt: "Bûche roulée Flocon de Coco recouverte de noix de coco râpée, flocon et copeaux de coco",
     heroAlt:
       "Bûche Flocon de Coco enneigée de noix de coco, devant des bougies et des branches de sapin",
+    heroTitle: "La magie en douceur",
     heroCta: "Voir Flocon de Coco",
   },
   {
@@ -567,6 +570,7 @@ const BUCHES_INFO: BucheInfo[] = [
     alt: "Bûche Praliné Chocolat au glaçage miroir, ganache, noisettes caramélisées et feuilles de chocolat",
     heroAlt:
       "Bûche Praliné Chocolat au glaçage brillant, entre pommes de pin et lumières de Noël",
+    heroTitle: "Un Noël gourmand",
     heroCta: "Découvrir Praliné Chocolat",
   },
   {
@@ -579,6 +583,7 @@ const BUCHES_INFO: BucheInfo[] = [
     alt: "Bûche Fraise Velours rouge à la finition velours, fraises fraîches et rosaces de crème",
     heroAlt:
       "Bûche Fraise Velours rouge sur un plat blanc, entourée de boules dorées et de baies de houx",
+    heroTitle: "La douceur des fêtes",
     heroCta: "Voir Fraise Velours",
   },
 ];
@@ -588,6 +593,8 @@ export const BUCHES_NOEL: Product[] = BUCHES_INFO.map(buche);
 /** Diapositives du hero de Noël (visuels horizontaux + verticaux). */
 export type BucheSlide = {
   name: string;
+  /** Grand titre du hero (accroche, sans le nom du produit). */
+  title: string;
   description: string;
   price: number;
   heroSrc: string;
@@ -598,6 +605,7 @@ export type BucheSlide = {
 
 export const BUCHES_HERO: BucheSlide[] = BUCHES_INFO.map((b) => ({
   name: b.name,
+  title: b.heroTitle,
   description: b.description,
   price: b.amount,
   heroSrc: `/images/buches/buche-${b.slug}-hero.webp`,
