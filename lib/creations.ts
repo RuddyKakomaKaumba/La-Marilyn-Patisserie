@@ -501,23 +501,107 @@ export const TRAITEUR: Product[] = (
 /**
  * Collection de Noël 2026 : bûches de Noël. Noms et tarifs communiqués par
  * La Marilyn ; aucune composition, aucun format ni délai n'est annoncé
- * tant qu'ils ne sont pas confirmés. Photos à ajouter (`image`) dès que
- * les visuels officiels sont disponibles.
+ * tant qu'ils ne sont pas confirmés. Visuels officiels dans
+ * /public/images/buches/ : portrait 4:5 pour les cartes et les fiches,
+ * horizontal pour le hero de Noël (components/seasonal/HeroBuches.tsx).
  * Affichage piloté par SHOW_BUCHES_NOEL (lib/seasonal.ts).
  */
-const buche = (name: string, amount: number, tone: string): Product => ({
-  name,
-  description: "Bûche de Noël, collection 2026.",
-  tone,
-  pricing: { kind: "fixed", amount },
+type BucheInfo = {
+  name: string;
+  slug: string;
+  amount: number;
+  tone: string;
+  description: string;
+  alt: string;
+  heroAlt: string;
+  heroCta: string;
+};
+
+const buche = (b: BucheInfo): Product => ({
+  name: b.name,
+  description: b.description,
+  tone: b.tone,
+  image: {
+    src: `/images/buches/buche-${b.slug}.webp`,
+    alt: b.alt,
+    position: "50% 50%",
+  },
+  pricing: { kind: "fixed", amount: b.amount },
   itemNoun: ["bûche", "bûches", "la"],
-  cta: { key: "patisserie", detail: `Bûche de Noël ${name}` },
+  cta: { key: "patisserie", detail: `Bûche de Noël ${b.name}` },
   notes: ["Commande confirmée par La Marilyn sur WhatsApp, avec la date."],
 });
 
-export const BUCHES_NOEL: Product[] = [
-  buche("Écrin Vanillé & Coco", 15_000, TONES.cream),
-  buche("Flocon de Coco", 15_000, TONES.linen),
-  buche("Praliné Chocolat", 18_000, TONES.sand),
-  buche("Fraise Velours", 15_000, TONES.beige),
+const BUCHES_INFO: BucheInfo[] = [
+  {
+    name: "Écrin Vanillé & Coco",
+    slug: "ecrin-vanille-coco",
+    amount: 15_000,
+    tone: TONES.cream,
+    description:
+      "Une bûche douce et raffinée, entre vanille généreuse et notes délicates de coco.",
+    alt: "Bûche Écrin Vanillé & Coco nappée de crème vanille, rosaces, boules coco et éclats dorés",
+    heroAlt:
+      "Bûche Écrin Vanillé & Coco sur un plat blanc, entourée de décorations de Noël dorées",
+    heroCta: "Découvrir Écrin Vanillé & Coco",
+  },
+  {
+    name: "Flocon de Coco",
+    slug: "flocon-de-coco",
+    amount: 15_000,
+    tone: TONES.linen,
+    description:
+      "Une création légère et gourmande, inspirée de la douceur des fêtes et de la noix de coco.",
+    alt: "Bûche roulée Flocon de Coco recouverte de noix de coco râpée, flocon et copeaux de coco",
+    heroAlt:
+      "Bûche Flocon de Coco enneigée de noix de coco, devant des bougies et des branches de sapin",
+    heroCta: "Voir Flocon de Coco",
+  },
+  {
+    name: "Praliné Chocolat",
+    slug: "praline-chocolat",
+    amount: 18_000,
+    tone: TONES.sand,
+    description:
+      "Une bûche intense et festive, mêlant chocolat profond et praliné gourmand.",
+    alt: "Bûche Praliné Chocolat au glaçage miroir, ganache, noisettes caramélisées et feuilles de chocolat",
+    heroAlt:
+      "Bûche Praliné Chocolat au glaçage brillant, entre pommes de pin et lumières de Noël",
+    heroCta: "Découvrir Praliné Chocolat",
+  },
+  {
+    name: "Fraise Velours",
+    slug: "fraise-velours",
+    amount: 15_000,
+    tone: TONES.beige,
+    description:
+      "Une bûche délicate et élégante, aux notes fruitées et à la finition velours.",
+    alt: "Bûche Fraise Velours rouge à la finition velours, fraises fraîches et rosaces de crème",
+    heroAlt:
+      "Bûche Fraise Velours rouge sur un plat blanc, entourée de boules dorées et de baies de houx",
+    heroCta: "Voir Fraise Velours",
+  },
 ];
+
+export const BUCHES_NOEL: Product[] = BUCHES_INFO.map(buche);
+
+/** Diapositives du hero de Noël (visuels horizontaux + verticaux). */
+export type BucheSlide = {
+  name: string;
+  description: string;
+  price: number;
+  heroSrc: string;
+  cardSrc: string;
+  alt: string;
+  cta: string;
+};
+
+export const BUCHES_HERO: BucheSlide[] = BUCHES_INFO.map((b) => ({
+  name: b.name,
+  description: b.description,
+  price: b.amount,
+  heroSrc: `/images/buches/buche-${b.slug}-hero.webp`,
+  cardSrc: `/images/buches/buche-${b.slug}.webp`,
+  alt: b.heroAlt,
+  cta: b.heroCta,
+}));

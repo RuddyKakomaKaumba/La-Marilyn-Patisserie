@@ -5,7 +5,8 @@ import "./seasonal.css";
 import CartProvider from "@/components/cart/CartProvider";
 import SeasonalBanner from "@/components/seasonal/SeasonalBanner";
 import Snowfall from "@/components/seasonal/Snowfall";
-import { FESTIVE, SEASON_ATTR } from "@/lib/seasonal";
+import { BUCHES_HERO } from "@/lib/creations";
+import { FESTIVE, SEASON_ATTR, SHOW_BUCHES_NOEL } from "@/lib/seasonal";
 import { bakeryJsonLd, OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const newsreader = Newsreader({
@@ -61,8 +62,19 @@ export default function RootLayout({
       lang="fr"
       data-season={SEASON_ATTR}
       className={`${newsreader.variable} ${dmSans.variable}`}
+      // Le script ci-dessous ajoute `data-hero-start` avant l'hydratation.
+      suppressHydrationWarning={SHOW_BUCHES_NOEL || undefined}
     >
       <body>
+        {SHOW_BUCHES_NOEL && (
+          <script
+            // Première bûche du hero de Noël tirée au hasard avant
+            // l'affichage (voir components/seasonal/HeroBuches.tsx).
+            dangerouslySetInnerHTML={{
+              __html: `try{document.documentElement.setAttribute("data-hero-start",String(Math.floor(Math.random()*${BUCHES_HERO.length})))}catch(e){}`,
+            }}
+          />
+        )}
         <SeasonalBanner />
         <CartProvider>{children}</CartProvider>
         {FESTIVE && <Snowfall />}
