@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  itemNoun,
   qtyBounds,
   qtyLabel,
   saleMode,
@@ -148,7 +149,7 @@ export default function AddToCart({
               ? `Nombre de lots de ${mode.size} pièces`
               : mode.kind === "piece"
                 ? "Nombre de pièces"
-                : "Nombre de gâteaux"}
+                : `Nombre de ${itemNoun(mode)[1]}`}
           </p>
           <div className="mt-1.5">
             <QtyStepper

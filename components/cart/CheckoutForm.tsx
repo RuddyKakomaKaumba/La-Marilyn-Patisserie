@@ -71,8 +71,21 @@ export default function CheckoutForm() {
   const [sentUrl, setSentUrl] = useState<string | null>(null);
 
   // Délai le plus long des produits du panier (sauf demande urgente).
-  const leadDays = Math.max(1, summary.leadDays);
+  // Bûches seules : pas de délai confirmé, donc aucun minimum imposé.
+  const leadDays = summary.leadDays;
   const lead = leadLabel(leadDays);
+  const dateHint = [
+    leadDays === 0
+      ? ""
+      : summary.hasGateau && leadDays === 1
+        ? GATEAUX_TERMS.leadTime
+        : `Délai minimum pour votre panier : ${lead} (le délai le plus long des produits choisis).`,
+    summary.leadToConfirm
+      ? "Le délai de préparation des bûches de Noël vous est confirmé par La Marilyn."
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setV((prev) => ({ ...prev, [key]: value }));
@@ -330,16 +343,12 @@ export default function CheckoutForm() {
           <Field
             id="co-date"
             label="Date souhaitée"
-            hint={
-              summary.hasGateau && leadDays === 1
-                ? GATEAUX_TERMS.leadTime
-                : `Délai minimum pour votre panier : ${lead} (le délai le plus long des produits choisis).`
-            }
+            hint={dateHint || undefined}
             error={errors["co-date"]}
             className="sm:max-w-[50%] sm:pr-2.5"
           >
             <input
-              {...aria("co-date", "hint", errors["co-date"])}
+              {...aria("co-date", dateHint || undefined, errors["co-date"])}
               type="date"
               min={urgent ? nowInDouala().today : firstRequestDate(leadDays)}
               value={v.date}
@@ -360,30 +369,32 @@ export default function CheckoutForm() {
             </p>
           )}
 
-          <label className="flex min-h-11 cursor-pointer items-start gap-2.5 text-[0.875rem] text-ink">
-            <input
-              type="checkbox"
-              checked={urgent}
-              onChange={(e) => {
-                setUrgent(e.target.checked);
-                setSentUrl(null);
-                setErrors((prev) => {
-                  if (!("co-date" in prev)) return prev;
-                  const next = { ...prev };
-                  delete next["co-date"];
-                  return next;
-                });
-              }}
-              className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-gold-deep"
-            />
-            <span>
-              Demande urgente
-              <span className="block text-[0.75rem] text-muted">
-                Selon les disponibilités, avec un supplément d’urgence précisé
-                par La Marilyn.
+          {leadDays > 0 && (
+            <label className="flex min-h-11 cursor-pointer items-start gap-2.5 text-[0.875rem] text-ink">
+              <input
+                type="checkbox"
+                checked={urgent}
+                onChange={(e) => {
+                  setUrgent(e.target.checked);
+                  setSentUrl(null);
+                  setErrors((prev) => {
+                    if (!("co-date" in prev)) return prev;
+                    const next = { ...prev };
+                    delete next["co-date"];
+                    return next;
+                  });
+                }}
+                className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-gold-deep"
+              />
+              <span>
+                Demande urgente
+                <span className="block text-[0.75rem] text-muted">
+                  Selon les disponibilités, avec un supplément d’urgence précisé
+                  par La Marilyn.
+                </span>
               </span>
-            </span>
-          </label>
+            </label>
+          )}
 
           <fieldset>
             <legend

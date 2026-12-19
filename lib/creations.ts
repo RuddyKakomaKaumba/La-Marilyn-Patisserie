@@ -497,3 +497,130 @@ export const TRAITEUR: Product[] = (
       ? PRESENTOIRS.transport.replace(/\.$/, "")
       : DELIVERY_SHORT.events,
 }));
+
+/**
+ * Collection de Noël 2026 : bûches de Noël. Noms et tarifs communiqués par
+ * La Marilyn ; aucune composition, aucun format ni délai n'est annoncé
+ * tant qu'ils ne sont pas confirmés. Visuels officiels dans
+ * /public/images/buches/ : portrait 4:5 pour les cartes et les fiches,
+ * horizontal pour le hero de Noël (components/seasonal/HeroBuches.tsx).
+ * Affichage piloté par SHOW_BUCHES_NOEL (lib/seasonal.ts).
+ */
+type BucheInfo = {
+  name: string;
+  slug: string;
+  amount: number;
+  tone: string;
+  description: string;
+  alt: string;
+  heroAlt: string;
+  heroTitle: string;
+  heroCta: string;
+};
+
+const buche = (b: BucheInfo): Product => ({
+  name: b.name,
+  description: b.description,
+  tone: b.tone,
+  image: {
+    src: `/images/buches/buche-${b.slug}.webp`,
+    alt: b.alt,
+    position: "50% 50%",
+  },
+  pricing: { kind: "fixed", amount: b.amount },
+  itemNoun: ["bûche", "bûches", "la"],
+  cta: { key: "patisserie", detail: `Bûche de Noël ${b.name}` },
+  notes: ["Commande confirmée par La Marilyn sur WhatsApp, avec la date."],
+});
+
+// Ordre pensé pour le défilement en boucle : les deux bûches claires
+// (vanille et coco) ne se suivent jamais, le chocolat et la fraise
+// s'intercalent entre elles.
+const BUCHES_INFO: BucheInfo[] = [
+  {
+    name: "Écrin Vanillé & Coco",
+    slug: "ecrin-vanille-coco",
+    amount: 15_000,
+    tone: TONES.cream,
+    description:
+      "Une bûche douce et raffinée, entre vanille généreuse et notes délicates de coco.",
+    alt: "Bûche Écrin Vanillé & Coco nappée de crème vanille, rosaces, boules coco et éclats dorés",
+    heroAlt:
+      "Bûche Écrin Vanillé & Coco sur un plat blanc, entourée de décorations de Noël dorées",
+    heroTitle: "Douceur sous le sapin",
+    heroCta: "Découvrir Écrin Vanillé & Coco",
+  },
+  {
+    name: "Praliné Chocolat",
+    slug: "praline-chocolat",
+    amount: 18_000,
+    tone: TONES.sand,
+    description:
+      "Une bûche intense et festive, mêlant chocolat profond et praliné gourmand.",
+    alt: "Bûche Praliné Chocolat au glaçage miroir, ganache, noisettes caramélisées et feuilles de chocolat",
+    heroAlt:
+      "Bûche Praliné Chocolat au glaçage brillant, entre pommes de pin et lumières de Noël",
+    heroTitle: "Un Noël gourmand",
+    heroCta: "Découvrir Praliné Chocolat",
+  },
+  {
+    name: "Flocon de Coco",
+    slug: "flocon-de-coco",
+    amount: 15_000,
+    tone: TONES.linen,
+    description:
+      "Une création légère et gourmande, inspirée de la douceur des fêtes et de la noix de coco.",
+    alt: "Bûche roulée Flocon de Coco recouverte de noix de coco râpée, flocon et copeaux de coco",
+    heroAlt:
+      "Bûche Flocon de Coco enneigée de noix de coco, devant des bougies et des branches de sapin",
+    heroTitle: "La magie en douceur",
+    heroCta: "Voir Flocon de Coco",
+  },
+  {
+    name: "Fraise Velours",
+    slug: "fraise-velours",
+    amount: 15_000,
+    tone: TONES.beige,
+    description:
+      "Une bûche délicate et élégante, aux notes fruitées et à la finition velours.",
+    alt: "Bûche Fraise Velours rouge à la finition velours, fraises fraîches et rosaces de crème",
+    heroAlt:
+      "Bûche Fraise Velours rouge sur un plat blanc, entourée de boules dorées et de baies de houx",
+    heroTitle: "La douceur des fêtes",
+    heroCta: "Voir Fraise Velours",
+  },
+];
+
+export const BUCHES_NOEL: Product[] = BUCHES_INFO.map(buche);
+
+/** Accroches courtes des cartes de la section Noël de l'accueil. */
+export const BUCHES_TAGLINES: Record<string, string> = {
+  "Écrin Vanillé & Coco": "Vanille généreuse et notes délicates de coco.",
+  "Praliné Chocolat": "Chocolat profond et praliné gourmand.",
+  "Flocon de Coco": "Légère et gourmande, toute en noix de coco.",
+  "Fraise Velours": "Notes fruitées et finition velours.",
+};
+
+/** Diapositives du hero de Noël (visuels horizontaux + verticaux). */
+export type BucheSlide = {
+  name: string;
+  /** Grand titre du hero (accroche, sans le nom du produit). */
+  title: string;
+  description: string;
+  price: number;
+  heroSrc: string;
+  cardSrc: string;
+  alt: string;
+  cta: string;
+};
+
+export const BUCHES_HERO: BucheSlide[] = BUCHES_INFO.map((b) => ({
+  name: b.name,
+  title: b.heroTitle,
+  description: b.description,
+  price: b.amount,
+  heroSrc: `/images/buches/buche-${b.slug}-hero.webp`,
+  cardSrc: `/images/buches/buche-${b.slug}.webp`,
+  alt: b.heroAlt,
+  cta: b.heroCta,
+}));

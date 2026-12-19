@@ -1,8 +1,9 @@
 import type { Product } from "@/components/InfiniteProductCarousel";
 import { DELIVERY } from "./commerce";
-import { CREPES, MIGNARDISES, PATISSERIES } from "./creations";
+import { BUCHES_NOEL, CREPES, MIGNARDISES, PATISSERIES } from "./creations";
 import { formatFcfa } from "./pricing";
 import { formatDate, NOT_BOOKING_NOTE } from "./requests";
+import { SHOW_BUCHES_NOEL } from "./seasonal";
 
 /*
  * Panier multi-produits : logique pure (aucun accès au navigateur).
@@ -12,12 +13,13 @@ import { formatDate, NOT_BOOKING_NOTE } from "./requests";
  * officiel (lib/creations.ts) : un prix enregistré dans le navigateur
  * n'est jamais pris en compte.
  *
- * Produits concernés : gâteaux gourmands, mignardises et crêpes. Le Cake
+ * Produits concernés : gâteaux gourmands, mignardises, crêpes et, pendant
+ * les fêtes, bûches de Noël (SHOW_BUCHES_NOEL). Le Cake
  * Design, L'Écrin gourmand, les buffets et la location de présentoirs
  * gardent leur propre parcours de demande (informations spécifiques).
  */
 
-export type CartCategory = "gateaux" | "mignardises" | "crepes";
+export type CartCategory = "gateaux" | "mignardises" | "crepes" | "buches";
 
 /** Ligne telle qu'enregistrée dans le navigateur (aucune donnée perso). */
 export type CartItem = {
@@ -32,8 +34,8 @@ export type CartItem = {
 
 /** Mode de vente déduit du tarif officiel du produit. */
 export type SaleMode =
-  /** Prix par gâteau (gâteaux gourmands). */
-  | { kind: "item" }
+  /** Prix à l'article (gâteau, bûche…). */
+  | { kind: "item"; noun?: [string, string, "le" | "la"] }
   /** Prix à la pièce, avec un minimum en pièces. */
   | { kind: "piece" }
   /** Prix par lot de `size` pièces. */
@@ -62,6 +64,8 @@ export const CART_CATALOG: ReadonlyMap<string, CartProduct> = new Map(
       ["gateaux", PATISSERIES],
       ["mignardises", MIGNARDISES],
       ["crepes", CREPES],
+      // Collection saisonnière : commandable seulement quand elle est affichée.
+      ["buches", SHOW_BUCHES_NOEL ? BUCHES_NOEL : []],
     ] as const
   ).flatMap(([category, list]) =>
     list.map((product) => {
@@ -104,8 +108,16 @@ export function saleMode(product: Product, variant?: string): SaleMode {
   if (!p || p.kind === "quote" || p.kind === "confirm") {
     return piecesIn(product.minQuantity) ? { kind: "piece" } : { kind: "item" };
   }
-  return { kind: "item" };
+  return product.itemNoun
+    ? { kind: "item", noun: product.itemNoun }
+    : { kind: "item" };
 }
+
+const GATEAU_NOUN: [string, string, "le" | "la"] = ["gâteau", "gâteaux", "le"];
+
+/** Article vendu à l'unité : « gâteau » par défaut, « bûche »… */
+export const itemNoun = (mode: SaleMode) =>
+  (mode.kind === "item" && mode.noun) || GATEAU_NOUN;
 
 const MAX = { item: 20, piece: 1000, lot: 100 } as const;
 
@@ -128,7 +140,7 @@ export function clampQty(value: unknown, min: number, max: number) {
   return Math.min(max, Math.max(min, n));
 }
 
-/** « 25 pièces », « 2 lots de 10 pièces (20 pièces) », « 1 gâteau ». */
+/** « 25 pièces », « 2 lots de 10 pièces (20 pièces) », « 1 gâteau », « 2 bûches ». */
 export function qtyLabel(mode: SaleMode, qty: number) {
   const s = (n: number) => (n > 1 ? "s" : "");
   if (mode.kind === "piece") return `${qty} pièce${s(qty)}`;
@@ -136,14 +148,16 @@ export function qtyLabel(mode: SaleMode, qty: number) {
     return qty === 1
       ? `1 lot de ${mode.size} pièces`
       : `${qty} lots de ${mode.size} pièces (${qty * mode.size} pièces)`;
-  return `${qty} gâteau${qty > 1 ? "x" : ""}`;
+  const [one, many] = itemNoun(mode);
+  return `${qty} ${qty > 1 ? many : one}`;
 }
 
 export function unitWord(mode: SaleMode, qty: number) {
   const s = qty > 1 ? "s" : "";
   if (mode.kind === "piece") return `pièce${s}`;
   if (mode.kind === "lot") return `lot${s} de ${mode.size}`;
-  return `gâteau${qty > 1 ? "x" : ""}`;
+  const [one, many] = itemNoun(mode);
+  return qty > 1 ? many : one;
 }
 
 /** Prix officiel de l'unité vendue (pièce, lot ou gâteau), si confirmé. */
@@ -164,7 +178,8 @@ export function priceText(product: Product, variant?: string) {
   if (mode.kind === "piece") return `${formatFcfa(amount)} la pièce`;
   if (mode.kind === "lot")
     return `${formatFcfa(amount)} le lot de ${mode.size} pièces`;
-  return `${formatFcfa(amount)} le gâteau`;
+  const [one, , article] = itemNoun(mode);
+  return `${formatFcfa(amount)} ${article} ${one}`;
 }
 
 /* ---- Lecture et validation du panier --------------------------------- */
@@ -251,6 +266,8 @@ export type CartSummary = {
   unavailable: CartLine[];
   /** Délai de préparation le plus long, en jours. */
   leadDays: number;
+  /** Au moins un produit sans délai de préparation confirmé. */
+  leadToConfirm: boolean;
   /** Le panier contient un gâteau gourmand (heure limite de 18 h). */
   hasGateau: boolean;
 };
@@ -290,7 +307,10 @@ export function summarize(items: CartItem[]): CartSummary {
     total: valid.reduce((sum, l) => sum + (l.subtotal ?? 0), 0),
     unpriced: valid.filter((l) => l.subtotal === null),
     unavailable: lines.filter((l) => !l.available),
-    leadDays: Math.max(0, ...valid.map((l) => l.entry?.product.leadDays ?? 1)),
+    // Produit sans délai confirmé (bûches) : aucun délai supposé, la date
+    // est confirmée par La Marilyn.
+    leadDays: Math.max(0, ...valid.map((l) => l.entry?.product.leadDays ?? 0)),
+    leadToConfirm: valid.some((l) => l.entry?.product.leadDays === undefined),
     hasGateau: valid.some((l) => l.entry?.category === "gateaux"),
   };
 }
@@ -312,7 +332,15 @@ export type OrderDetails = {
 };
 
 const lineName = (l: CartLine) =>
-  [l.entry?.product.name ?? l.id, l.variant].filter(Boolean).join(", ");
+  [
+    // « Bûche de Noël Praliné Chocolat » : distincte du cake du même nom.
+    l.entry?.category === "buches"
+      ? `Bûche de Noël ${l.entry.product.name}`
+      : (l.entry?.product.name ?? l.id),
+    l.variant,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
 /** Récapitulatif complet de la commande, en un seul message. */
 export function buildOrderMessage(summary: CartSummary, d: OrderDetails) {

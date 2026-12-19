@@ -4,13 +4,22 @@ import { WHATSAPP_CTAS, WHATSAPP_URL } from "@/lib/site";
 import { btnArrow, btnGold, btnOutlineLightQuiet } from "./buttons";
 import CurveDivider from "./CurveDivider";
 import { ArrowRight, PlusIcon } from "./icons";
+import { BUCHES_HERO } from "@/lib/creations";
+import { SHOW_BUCHES_NOEL } from "@/lib/seasonal";
+import HeroBuches from "./seasonal/HeroBuches";
+import HeroFestive from "./seasonal/HeroFestive";
 
 export default function Hero() {
+  // Version Noël avec la collection de bûches : carrousel dédié.
+  if (SHOW_BUCHES_NOEL) return <HeroChristmasLogs />;
   return (
     <section
       aria-labelledby="hero-title"
       className="relative isolate flex hero-mobile flex-col overflow-hidden bg-ink text-ivory md:h-[100svh] md:max-h-[72rem] md:min-h-[44rem] lg:max-h-[980px] lg:min-h-[700px] lg:flex-row lg:items-center"
     >
+      {/* Décor des fêtes (rendu seulement si le thème saisonnier est actif) */}
+      <HeroFestive />
+
       {/* Photographie */}
       {/*
         Mobile / tablette : la photo remplit le hero sous le haut de page, de
@@ -107,6 +116,32 @@ export default function Hero() {
       </a>
 
       {/* Courbe de transition vers la section claire */}
+      <CurveDivider className="lg:hidden" />
+    </section>
+  );
+}
+
+/* Hero de la collection de Noël (rendu seulement si SHOW_BUCHES_NOEL). */
+function HeroChristmasLogs() {
+  return (
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden bg-ink text-ivory"
+    >
+      <HeroFestive />
+      <HeroBuches slides={BUCHES_HERO} />
+
+      {/* Indicateur de défilement */}
+      <a
+        href="#univers"
+        aria-label="Découvrir la suite"
+        data-enter
+        style={{ "--enter-delay": "1000ms" } as React.CSSProperties}
+        className="absolute bottom-9 left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-ivory/60 text-ivory transition-colors duration-300 hover:border-gold-light hover:text-gold-light md:bottom-14 md:h-10 md:w-10 lg:bottom-10"
+      >
+        <PlusIcon className="h-4 w-4" />
+      </a>
+
       <CurveDivider className="lg:hidden" />
     </section>
   );

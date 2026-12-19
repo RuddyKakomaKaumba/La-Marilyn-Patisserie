@@ -11,7 +11,14 @@ import Reveal from "@/components/Reveal";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { BUFFET_TERMS, GATEAUX_TERMS, MIGNARDISES_TERMS } from "@/lib/commerce";
-import { CREPES, MIGNARDISES, PATISSERIES, TRAITEUR } from "@/lib/creations";
+import {
+  BUCHES_NOEL,
+  CREPES,
+  MIGNARDISES,
+  PATISSERIES,
+  TRAITEUR,
+} from "@/lib/creations";
+import { SHOW_BUCHES_NOEL } from "@/lib/seasonal";
 
 const title = "Nos créations | La Marilyn";
 const description =
@@ -31,6 +38,20 @@ export default function NosCreations() {
       <Header />
       <main className="bg-cream">
         <CreationsIntro />
+        {SHOW_BUCHES_NOEL && (
+          <CreationRow
+            id="buches-noel"
+            title="Bûches de Noël"
+            intro="Notre collection de Noël 2026 : quatre bûches à commander pour vos fêtes."
+            products={BUCHES_NOEL}
+            direction="left"
+            speed={20}
+            variant="showcase"
+            showAction
+            cta="patisserie"
+            className="season-buches"
+          />
+        )}
         <CreationRow
           id="patisseries"
           title="Nos gâteaux gourmands"

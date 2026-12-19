@@ -50,6 +50,11 @@ export type Product = {
   link?: { label: string; href: string };
   /** Type de demande proposé par la fiche (formulaire « Préparer ma demande »). */
   request?: RequestType;
+  /**
+   * Article vendu à l'unité : singulier, pluriel et article défini
+   * (panier). Par défaut : « gâteau », « gâteaux », « le ».
+   */
+  itemNoun?: [string, string, "le" | "la"];
 };
 
 /**
