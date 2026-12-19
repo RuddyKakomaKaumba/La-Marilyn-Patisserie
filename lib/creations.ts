@@ -533,6 +533,9 @@ const buche = (b: BucheInfo): Product => ({
   notes: ["Commande confirmée par La Marilyn sur WhatsApp, avec la date."],
 });
 
+// Ordre pensé pour le défilement en boucle : les deux bûches claires
+// (vanille et coco) ne se suivent jamais, le chocolat et la fraise
+// s'intercalent entre elles.
 const BUCHES_INFO: BucheInfo[] = [
   {
     name: "Écrin Vanillé & Coco",
@@ -548,19 +551,6 @@ const BUCHES_INFO: BucheInfo[] = [
     heroCta: "Découvrir Écrin Vanillé & Coco",
   },
   {
-    name: "Flocon de Coco",
-    slug: "flocon-de-coco",
-    amount: 15_000,
-    tone: TONES.linen,
-    description:
-      "Une création légère et gourmande, inspirée de la douceur des fêtes et de la noix de coco.",
-    alt: "Bûche roulée Flocon de Coco recouverte de noix de coco râpée, flocon et copeaux de coco",
-    heroAlt:
-      "Bûche Flocon de Coco enneigée de noix de coco, devant des bougies et des branches de sapin",
-    heroTitle: "La magie en douceur",
-    heroCta: "Voir Flocon de Coco",
-  },
-  {
     name: "Praliné Chocolat",
     slug: "praline-chocolat",
     amount: 18_000,
@@ -572,6 +562,19 @@ const BUCHES_INFO: BucheInfo[] = [
       "Bûche Praliné Chocolat au glaçage brillant, entre pommes de pin et lumières de Noël",
     heroTitle: "Un Noël gourmand",
     heroCta: "Découvrir Praliné Chocolat",
+  },
+  {
+    name: "Flocon de Coco",
+    slug: "flocon-de-coco",
+    amount: 15_000,
+    tone: TONES.linen,
+    description:
+      "Une création légère et gourmande, inspirée de la douceur des fêtes et de la noix de coco.",
+    alt: "Bûche roulée Flocon de Coco recouverte de noix de coco râpée, flocon et copeaux de coco",
+    heroAlt:
+      "Bûche Flocon de Coco enneigée de noix de coco, devant des bougies et des branches de sapin",
+    heroTitle: "La magie en douceur",
+    heroCta: "Voir Flocon de Coco",
   },
   {
     name: "Fraise Velours",
