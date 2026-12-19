@@ -1,8 +1,13 @@
 import Link from "next/link";
+import { SHOW_BUCHES_NOEL } from "@/lib/seasonal";
 import CurveDivider from "../CurveDivider";
 
 /** Accès rapide aux univers de la page. */
 const SECTIONS = [
+  // Collection saisonnière, en tête pendant les fêtes.
+  ...(SHOW_BUCHES_NOEL
+    ? [{ href: "#buches-noel", label: "Bûches de Noël", festive: true }]
+    : []),
   { href: "#patisseries", label: "Gâteaux gourmands" },
   { href: "#cake-design", label: "Cake Design" },
   { href: "#mignardises", label: "Mignardises" },
@@ -58,8 +63,13 @@ export default function CreationsIntro() {
               <li key={s.href}>
                 <a
                   href={s.href}
-                  className="inline-flex h-9 items-center rounded-full border border-ivory/20 px-3.5 text-[0.75rem] text-ivory/85 transition-colors duration-300 hover:border-gold-light hover:text-ivory md:text-[0.8125rem]"
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[0.75rem] transition-colors duration-300 md:text-[0.8125rem] ${
+                    "festive" in s
+                      ? "border-gold-light/80 bg-gold/15 text-gold-light hover:bg-gold/25 hover:text-ivory"
+                      : "border-ivory/20 text-ivory/85 hover:border-gold-light hover:text-ivory"
+                  }`}
                 >
+                  {"festive" in s && <span aria-hidden="true">✦</span>}
                   {s.label}
                 </a>
               </li>

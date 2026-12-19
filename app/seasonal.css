@@ -1028,3 +1028,42 @@ html[data-season="fetes"] footer > div::before {
     filter: none !important;
   }
 }
+
+/* ===================== Bûches de Noël ===================== */
+
+/* Emplacement photo en attendant les visuels officiels : halo doré et
+   étoile, dans les tons de la carte (aucune image inventée). */
+html[data-season="fetes"] .season-buches article > div:first-child {
+  background-image:
+    radial-gradient(
+      circle at 50% 42%,
+      rgb(255 249 238 / 0.85),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 18% 16%,
+      rgb(202 165 108 / 0.22),
+      transparent 32%
+    ),
+    radial-gradient(circle at 84% 78%, rgb(202 165 108 / 0.18), transparent 34%);
+}
+
+html[data-season="fetes"] .season-buches article > div:first-child::before {
+  content: "✦";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 8%;
+  font-size: 2rem;
+  color: var(--color-gold);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+html[data-season="fetes"]
+  .season-buches
+  article
+  > div:first-child:has(img)::before {
+  content: none;
+}

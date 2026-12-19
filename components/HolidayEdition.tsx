@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FESTIVE } from "@/lib/seasonal";
+import { FESTIVE, SHOW_BUCHES_NOEL } from "@/lib/seasonal";
 import { ArrowRight } from "./icons";
 import Countdown from "./seasonal/Countdown";
 
@@ -50,10 +50,20 @@ export default function HolidayEdition() {
           data-reveal
           className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:flex-col lg:flex-row"
         >
-          <Link href="/nos-creations" className="holiday-edition__btn">
-            Découvrir nos créations
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          {SHOW_BUCHES_NOEL ? (
+            <Link
+              href="/nos-creations#buches-noel"
+              className="holiday-edition__btn"
+            >
+              Nos bûches de Noël
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          ) : (
+            <Link href="/nos-creations" className="holiday-edition__btn">
+              Découvrir nos créations
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
           <Link
             href="/nos-creations#ecrin"
             className="holiday-edition__btn holiday-edition__btn--ghost"

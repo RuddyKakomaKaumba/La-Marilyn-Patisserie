@@ -24,3 +24,17 @@ export const FESTIVE = SEASONAL_THEME === "fetes-2026";
 
 /** Valeur de l'attribut `data-season` posé sur <html>. */
 export const SEASON_ATTR = FESTIVE ? "fetes" : undefined;
+
+/**
+ * Collection « Bûches de Noël 2026 » (rubrique du catalogue, accès depuis
+ * l'accueil et panier). Pour la retirer après les fêtes sans supprimer les
+ * produits (lib/creations.ts) : passer BUCHES_NOEL_ENABLED à false, ou
+ * définir NEXT_PUBLIC_BUCHES_NOEL=off, puis redéployer. Elle n'apparaît
+ * de toute façon que si le thème des fêtes est actif.
+ */
+const BUCHES_NOEL_ENABLED = true;
+
+export const SHOW_BUCHES_NOEL =
+  FESTIVE &&
+  BUCHES_NOEL_ENABLED &&
+  process.env.NEXT_PUBLIC_BUCHES_NOEL !== "off";

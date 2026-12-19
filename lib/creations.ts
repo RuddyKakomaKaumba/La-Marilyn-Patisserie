@@ -497,3 +497,27 @@ export const TRAITEUR: Product[] = (
       ? PRESENTOIRS.transport.replace(/\.$/, "")
       : DELIVERY_SHORT.events,
 }));
+
+/**
+ * Collection de Noël 2026 : bûches de Noël. Noms et tarifs communiqués par
+ * La Marilyn ; aucune composition, aucun format ni délai n'est annoncé
+ * tant qu'ils ne sont pas confirmés. Photos à ajouter (`image`) dès que
+ * les visuels officiels sont disponibles.
+ * Affichage piloté par SHOW_BUCHES_NOEL (lib/seasonal.ts).
+ */
+const buche = (name: string, amount: number, tone: string): Product => ({
+  name,
+  description: "Bûche de Noël, collection 2026.",
+  tone,
+  pricing: { kind: "fixed", amount },
+  itemNoun: ["bûche", "bûches", "la"],
+  cta: { key: "patisserie", detail: `Bûche de Noël ${name}` },
+  notes: ["Commande confirmée par La Marilyn sur WhatsApp, avec la date."],
+});
+
+export const BUCHES_NOEL: Product[] = [
+  buche("Écrin Vanillé & Coco", 15_000, TONES.cream),
+  buche("Flocon de Coco", 15_000, TONES.linen),
+  buche("Praliné Chocolat", 18_000, TONES.sand),
+  buche("Fraise Velours", 15_000, TONES.beige),
+];
