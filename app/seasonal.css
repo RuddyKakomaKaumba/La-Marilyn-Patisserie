@@ -1313,3 +1313,305 @@ html[data-hero-start="3"] .hb:not([data-ready="true"]) [data-i="3"] {
     animation: none;
   }
 }
+
+/* ================ Section Bûches de Noël (accueil) ================ */
+/* components/seasonal/ChristmasLogs.tsx (rendu seulement si SHOW_BUCHES_NOEL). */
+
+.xmas-frame {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgb(202 165 108 / 0.7);
+  border-radius: 22px;
+  padding: 3.25rem 0.75rem 2rem;
+  background:
+    radial-gradient(
+      60% 45% at 50% 0%,
+      rgb(226 199 150 / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 60% at 100% 100%,
+      rgb(165 29 42 / 0.35),
+      transparent 70%
+    ),
+    linear-gradient(165deg, #5b1322 0%, #430d19 55%, #350a13 100%);
+  box-shadow:
+    0 30px 60px -36px rgb(58 14 22 / 0.65),
+    0 2px 6px rgb(58 14 22 / 0.12);
+}
+
+/* Second liseré, très fin, à l'intérieur. */
+.xmas-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border: 1px solid rgb(202 165 108 / 0.22);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+/* Reflet doré qui balaie l'encadré une seule fois, à son apparition. */
+.xmas-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(226 199 150 / 0.14) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+}
+
+.xmas-frame.is-visible::after {
+  animation: xmas-sheen 2.4s var(--ease-soft) 400ms both;
+}
+
+@keyframes xmas-sheen {
+  0% {
+    opacity: 1;
+    background-position: 120% 0;
+  }
+  100% {
+    opacity: 0;
+    background-position: -40% 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .xmas-frame {
+    padding: 3.75rem 1.75rem 2.5rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .xmas-frame {
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .xmas-frame {
+    padding: 4.25rem 3rem 3rem;
+  }
+}
+
+.xmas-bow {
+  position: absolute;
+  top: -2.1rem;
+  left: 50%;
+  z-index: 2;
+  width: 6.5rem;
+  translate: -50% 0;
+  transform-origin: 50% 35%;
+  filter: drop-shadow(0 6px 8px rgb(40 8 14 / 0.35));
+}
+
+.xmas-frame.is-visible .xmas-bow {
+  animation: xmas-bow 1.6s var(--ease-soft) 250ms both;
+}
+
+@keyframes xmas-bow {
+  0% {
+    transform: scale(0.82) rotate(-6deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.04) rotate(3deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.99) rotate(-1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .xmas-bow {
+    top: -2.6rem;
+    width: 8.5rem;
+  }
+}
+
+.xmas-branches {
+  position: absolute;
+  z-index: 1;
+  width: 6.5rem;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgb(20 6 8 / 0.25));
+}
+
+.xmas-branches--tl {
+  top: -1.1rem;
+  left: -0.9rem;
+}
+
+.xmas-branches--br {
+  right: -0.9rem;
+  bottom: -1.1rem;
+  rotate: 180deg;
+}
+
+@media (min-width: 768px) {
+  .xmas-branches {
+    width: 10rem;
+  }
+
+  .xmas-branches--tl {
+    top: -1.6rem;
+    left: -1.6rem;
+  }
+
+  .xmas-branches--br {
+    right: -1.6rem;
+    bottom: -1.6rem;
+  }
+}
+
+/* Scintillements dorés, très discrets. */
+.xmas-twinkle {
+  position: absolute;
+  z-index: -1;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  background: var(--color-gold-light);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  opacity: 0.15;
+  animation: xmas-twinkle 6s ease-in-out infinite;
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+
+.xmas-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(226 199 150 / 0.5);
+  border-radius: 9999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+}
+
+/* Grille : 2 colonnes sur mobile, 4 sur une rangée dès la tablette
+   (1 colonne seulement sur les très petits écrans). */
+.xmas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+
+@media (min-width: 340px) {
+  .xmas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .xmas-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .xmas-grid {
+    max-width: 68rem;
+    margin-inline: auto;
+    gap: 1.5rem;
+  }
+}
+
+/* Bouton d'ajout sur une ligne, même dans les cartes étroites. */
+.xmas-card [data-card-cart] {
+  white-space: nowrap;
+}
+
+@media (max-width: 459px), (min-width: 768px) and (max-width: 1099px) {
+  .xmas-card [data-card-cart] svg:first-child {
+    display: none;
+  }
+}
+
+.xmas-grid > li {
+  display: flex;
+}
+
+.xmas-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-ivory);
+  box-shadow:
+    0 0 0 1px rgb(202 165 108 / 0.35),
+    0 14px 30px -18px rgb(20 4 8 / 0.7);
+  transition:
+    transform 450ms var(--ease-soft),
+    box-shadow 450ms var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .xmas-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgb(226 199 150 / 0.85),
+      0 22px 38px -20px rgb(20 4 8 / 0.8);
+  }
+}
+
+/* Le CTA central se détache sur le bordeaux. */
+.xmas-frame a[href="/nos-creations#buches-noel"] {
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-twinkle,
+  .xmas-frame.is-visible::after,
+  .xmas-frame.is-visible .xmas-bow {
+    animation: none;
+  }
+
+  .xmas-twinkle {
+    opacity: 0.35;
+  }
+
+  .xmas-card,
+  .xmas-card img {
+    transition: none;
+  }
+}

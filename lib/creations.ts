@@ -593,6 +593,14 @@ const BUCHES_INFO: BucheInfo[] = [
 
 export const BUCHES_NOEL: Product[] = BUCHES_INFO.map(buche);
 
+/** Accroches courtes des cartes de la section Noël de l'accueil. */
+export const BUCHES_TAGLINES: Record<string, string> = {
+  "Écrin Vanillé & Coco": "Vanille généreuse et notes délicates de coco.",
+  "Praliné Chocolat": "Chocolat profond et praliné gourmand.",
+  "Flocon de Coco": "Légère et gourmande, toute en noix de coco.",
+  "Fraise Velours": "Notes fruitées et finition velours.",
+};
+
 /** Diapositives du hero de Noël (visuels horizontaux + verticaux). */
 export type BucheSlide = {
   name: string;
