@@ -35,7 +35,11 @@
     "buches:son": "npm run buches:cues && python3 scripts/buches/build_audio.py",
     "buches:render": "remotion render src/index.ts BuchesVertical out/buches-brut.mp4 --gl=swangle --concurrency=4 && ffmpeg -y -i out/buches-brut.mp4 -c:v copy -af \"volume=0.3dB,alimiter=limit=0.89:level=disabled\" -c:a aac -b:a 256k -movflags +faststart exports/buches/la-marilyn-secret-des-fetes-vertical.mp4",
     "buches:couverture": "remotion still src/index.ts CouvertureBuches exports/buches/la-marilyn-secret-des-fetes-couverture.jpg --gl=swangle --image-format=jpeg --jpeg-quality=92",
-    "buches:image": "remotion still src/index.ts BuchesMuet out/buches-image.jpg --gl=swangle"
+    "buches:image": "remotion still src/index.ts BuchesMuet out/buches-image.jpg --gl=swangle",
+    "lutins:cues": "esbuild scripts/lutins/export_cues.mts --bundle --platform=node --format=esm --outfile=out/export_cues_lutins.mjs --log-level=warning && node out/export_cues_lutins.mjs src/lutins/data/cues.json",
+    "lutins:son": "npm run lutins:cues && python3 scripts/lutins/build_audio.py",
+    "lutins:render": "remotion render src/index.ts LutinsVertical out/lutins-brut.mp4 --gl=swangle --concurrency=4 && ffmpeg -y -i out/lutins-brut.mp4 -c:v copy -af \"volume=0.3dB,alimiter=limit=0.89:level=disabled\" -c:a aac -b:a 256k -movflags +faststart exports/lutins/la-marilyn-noel-atelier-vertical.mp4",
+    "lutins:couverture": "remotion still src/index.ts CouvertureLutins exports/lutins/la-marilyn-noel-atelier-couverture.jpg --gl=swangle --image-format=jpeg --jpeg-quality=92"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

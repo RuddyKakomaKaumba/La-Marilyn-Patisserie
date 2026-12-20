@@ -145,14 +145,14 @@ const Stub: React.FC<{ mat: THREE.Material; x?: number }> = ({ mat, x = 0.38 }) 
   </mesh>
 );
 
-export const Buche: React.FC<{ kind: Kind; p: number; f: number; glow?: number; wx?: number }> = ({ kind, p, f, glow = 0, wx = 0 }) => {
+export const Buche: React.FC<{ kind: Kind; p: number; f: number; glow?: number; wx?: number; handPearl?: boolean; tilt?: number; board?: boolean }> = ({ kind, p, f, glow = 0, wx = 0, handPearl = false, tilt = 0, board = true }) => {
   const body = useMemo(() => G("body", () => bodyGeo()), []);
   const shell = useMemo(() => G("shell", () => bodyGeo(0.006)), []);
   return (
     <group>
-      <Board />
-      {kind === "ecrin" && <Ecrin p={p} body={body} />}
-      {kind === "flocon" && <Flocon p={p} f={f} body={body} shell={shell} />}
+      {board && <Board />}
+      {kind === "ecrin" && <Ecrin p={p} body={body} handPearl={handPearl} />}
+      {kind === "flocon" && <Flocon p={p} f={f} body={body} shell={shell} tilt={tilt} />}
       {kind === "praline" && <Praline p={p} body={body} shell={shell} wx={wx} />}
       {kind === "fraise" && <Fraise p={p} body={body} shell={shell} wx={wx} />}
       {glow > 0.01 && (
@@ -166,7 +166,7 @@ export const Buche: React.FC<{ kind: Kind; p: number; f: number; glow?: number; 
 };
 
 /* Écrin Vanillé & Coco : ivoire, perles d'or posées une à une, deux filets d'or. */
-const Ecrin: React.FC<{ p: number; body: THREE.BufferGeometry }> = ({ p, body }) => {
+const Ecrin: React.FC<{ p: number; body: THREE.BufferGeometry; handPearl?: boolean }> = ({ p, body, handPearl }) => {
   const pearls = 13;
   return (
     <>
@@ -188,6 +188,8 @@ const Ecrin: React.FC<{ p: number; body: THREE.BufferGeometry }> = ({ p, body })
         const at = 0.08 + (k / pearls) * 0.5;
         const t = (p - at) * 72;
         if (t < 0) return null;
+        // Variante : la perle centrale est posée à la main (par un lutin)
+        if (handPearl && k === 6) return null;
         const fall = Math.max(0, 1 - t / 7);
         const s = spring(t, 0, 9, 0.45);
         const [px, py, pz] = onSurface(x, 0, 0.022);
@@ -202,7 +204,7 @@ const Ecrin: React.FC<{ p: number; body: THREE.BufferGeometry }> = ({ p, body })
 };
 
 /* Flocon de Coco : blanc neige, voile de coco qui se dépose, flocons de sucre. */
-const Flocon: React.FC<{ p: number; f: number; body: THREE.BufferGeometry; shell: THREE.BufferGeometry }> = ({ p, f, body, shell }) => {
+const Flocon: React.FC<{ p: number; f: number; body: THREE.BufferGeometry; shell: THREE.BufferGeometry; tilt?: number }> = ({ p, f, body, shell, tilt = 0 }) => {
   const star = useMemo(() => G("flocon", flocon), []);
   const coco = M.coco();
   coco.opacity = smooth((p - 0.05) / 0.6);
@@ -215,9 +217,9 @@ const Flocon: React.FC<{ p: number; f: number; body: THREE.BufferGeometry; shell
       {[-0.45, 0.05, 0.55].map((x, k) => {
         const s = spring((p - 0.62 - k * 0.09) * 72, 0, 14, 0.4);
         if (s <= 0.001) return null;
-        const [px, py, pz] = onSurface(x, (k - 1) * 0.35, 0.03);
+        const [px, py, pz] = onSurface(x + (k === 1 ? tilt * 0.06 : 0), (k - 1) * 0.35, 0.03 + (k === 1 ? Math.abs(tilt) * 0.03 : 0));
         return (
-          <mesh key={k} geometry={star} material={M.sugar()} position={[px, py, pz]} rotation={[-Math.PI / 2 + (k - 1) * 0.35, 0, f * 0.004 + k]} scale={s * (k === 1 ? 1.25 : 0.95)} castShadow />
+          <mesh key={k} geometry={star} material={M.sugar()} position={[px, py, pz]} rotation={[-Math.PI / 2 + (k - 1) * 0.35 + (k === 1 ? tilt * 0.5 : 0), k === 1 ? tilt * 0.35 : 0, f * 0.004 + k + (k === 1 ? tilt * 0.6 : 0)]} scale={s * (k === 1 ? 1.25 : 0.95)} castShadow />
         );
       })}
     </>

@@ -27,7 +27,7 @@ export const candleLevel = (k: number, f: number) => smooth((f - T.candles[k]) /
 export const flicker = (f: number, k: number) => 0.86 + 0.08 * Math.sin(f * 0.9 + k * 2.1) + 0.06 * Math.sin(f * 2.3 + k);
 
 /** Branches de sapin : aiguilles en instances le long d'une courbe. */
-const FirGarland: React.FC<{ curve: THREE.Curve<THREE.Vector3>; n?: number; spread?: number; seed?: number }> = ({ curve, n = 1600, spread = 0.11, seed = 3 }) => {
+export const FirGarland: React.FC<{ curve: THREE.Curve<THREE.Vector3>; n?: number; spread?: number; seed?: number }> = ({ curve, n = 1600, spread = 0.11, seed = 3 }) => {
   const mesh = useMemo(() => {
     const g = new THREE.ConeGeometry(0.006, 0.09, 3);
     g.translate(0, 0.045, 0);
@@ -52,7 +52,7 @@ const FirGarland: React.FC<{ curve: THREE.Curve<THREE.Vector3>; n?: number; spre
 };
 
 /** Petite boule de Noël laquée avec son attache. */
-const Bauble: React.FC<{ pos: [number, number, number]; color: string; r?: number }> = ({ pos, color, r = 0.06 }) => (
+export const Bauble: React.FC<{ pos: [number, number, number]; color: string; r?: number }> = ({ pos, color, r = 0.06 }) => (
   <group position={pos}>
     <mesh castShadow>
       <sphereGeometry args={[r, 28, 20]} />
@@ -65,7 +65,7 @@ const Bauble: React.FC<{ pos: [number, number, number]; color: string; r?: numbe
 );
 
 /** Paquet-cadeau avec ruban de satin croisé et nœud. */
-const Gift: React.FC<{ pos: [number, number, number]; size: [number, number, number]; paper: string; ribbon: string; rot?: number }> = ({ pos, size, paper, ribbon, rot = 0 }) => {
+export const Gift: React.FC<{ pos: [number, number, number]; size: [number, number, number]; paper: string; ribbon: string; rot?: number }> = ({ pos, size, paper, ribbon, rot = 0 }) => {
   const [w, h, d] = size;
   return (
     <group position={[pos[0], pos[1] + h / 2, pos[2]]} rotation={[0, rot, 0]}>
@@ -148,7 +148,7 @@ const Candle: React.FC<{ x: number; z: number; k: number; f: number }> = ({ x, z
 };
 
 /** Sapin décoré, dans le coin de la salle. */
-const Tree: React.FC<{ f: number; pos: [number, number, number] }> = ({ f, pos }) => {
+export const Tree: React.FC<{ f: number; pos: [number, number, number]; level?: number; scale?: number }> = ({ f, pos, level = 1, scale = 1 }) => {
   const curve = useMemo(() => {
     const pts: THREE.Vector3[] = [];
     for (let k = 0; k <= 120; k++) {
@@ -164,7 +164,7 @@ const Tree: React.FC<{ f: number; pos: [number, number, number] }> = ({ f, pos }
     return Array.from({ length: 60 }, (_, k) => ({ p: curve.getPoint(r()), tw: r() * 6, c: k % 3 }));
   }, [curve]);
   return (
-    <group position={pos}>
+    <group position={pos} scale={scale}>
       {[0, 1, 2, 3, 4].map((k) => (
         <mesh key={k} position={[0, 0.7 + k * 0.48, 0]} material={M.fir()} castShadow>
           <coneGeometry args={[1.0 - k * 0.18, 0.95, 28, 1, true]} />
@@ -176,7 +176,7 @@ const Tree: React.FC<{ f: number; pos: [number, number, number] }> = ({ f, pos }
         return (
           <mesh key={k} position={l.p}>
             <sphereGeometry args={[0.018, 8, 6]} />
-            <meshBasicMaterial color={new THREE.Color(l.c === 0 ? "#ffd38a" : l.c === 1 ? "#ffe9c4" : "#ffb070").multiplyScalar(2.6 * a)} toneMapped={false} />
+            <meshBasicMaterial color={new THREE.Color(l.c === 0 ? "#ffd38a" : l.c === 1 ? "#ffe9c4" : "#ffb070").multiplyScalar(2.6 * a * level + 0.05 * (1 - level))} toneMapped={false} />
           </mesh>
         );
       })}

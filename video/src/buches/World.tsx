@@ -50,7 +50,7 @@ export function gearGeo(teeth: number, r: number, depth = 0.06, spokes = 5) {
   });
 }
 
-const Gear: React.FC<{ teeth: number; r: number; pos: [number, number, number]; angle: number; mat?: THREE.Material; depth?: number; rot?: [number, number, number] }> = ({
+export const Gear: React.FC<{ teeth: number; r: number; pos: [number, number, number]; angle: number; mat?: THREE.Material; depth?: number; rot?: [number, number, number] }> = ({
   teeth,
   r,
   pos,

@@ -12,6 +12,9 @@ import { DURATION as NOEL_DURATION } from "./noel/timeline";
 import { NoelV2, NoelV2Voix } from "./noel2/Film";
 import { Lookdev } from "./buches/Lookdev";
 import { BuchesCover, BuchesFilm } from "./buches/Film";
+import { ElfLab } from "./lutins/ElfLab";
+import { LutinsCover, LutinsFilm } from "./lutins/Film";
+import { DURATION as LUTINS_DURATION } from "./lutins/layout";
 import { DURATION as BUCHES_DURATION } from "./buches/timeline";
 import { CouvertureNoelV2 } from "./noel2/Cover";
 import { DURATION as NOEL2_DURATION } from "./noel2/cues";
@@ -33,6 +36,10 @@ export const Root: React.FC = () => (
     <Composition id="NoelV2Vertical" component={NoelV2} durationInFrames={NOEL2_DURATION} fps={FPS} width={1080} height={1920} />
     <Composition id="NoelV2Voix" component={NoelV2Voix} durationInFrames={NOEL2_DURATION} fps={FPS} width={1080} height={1920} />
     <Composition id="Lookdev" component={Lookdev} durationInFrames={90} fps={FPS} width={1080} height={1920} />
+    <Composition id="ElfLab" component={ElfLab} durationInFrames={80} fps={30} width={1080} height={1920} />
+    <Composition id="LutinsVertical" component={LutinsFilm} durationInFrames={LUTINS_DURATION} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+    <Composition id="LutinsMuet" component={LutinsFilm} durationInFrames={LUTINS_DURATION} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+    <Still id="CouvertureLutins" component={LutinsCover} width={1080} height={1920} />
     <Composition id="BuchesVertical" component={BuchesFilm} durationInFrames={BUCHES_DURATION} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
     <Composition id="BuchesMuet" component={BuchesFilm} durationInFrames={BUCHES_DURATION} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
     <Still id="CouvertureBuches" component={BuchesCover} width={1080} height={1920} />
