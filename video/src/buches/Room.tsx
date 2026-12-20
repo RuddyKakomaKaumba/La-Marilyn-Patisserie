@@ -138,7 +138,7 @@ const Candle: React.FC<{ x: number; z: number; k: number; f: number }> = ({ x, z
             <sphereGeometry args={[0.012, 12, 10]} />
             <meshBasicMaterial color={new THREE.Color("#ffb054").multiplyScalar(2.6 * l)} toneMapped={false} transparent opacity={0.85} />
           </mesh>
-          <sprite scale={[0.3 * l, 0.36 * l, 1]} position={[0, 0.02, 0]}>
+          <sprite scale={[0.16 * l, 0.2 * l, 1]} position={[0, 0.02, 0]}>
             <spriteMaterial map={tex} color={new THREE.Color("#ffb867").multiplyScalar(0.45 * l * fl)} blending={THREE.AdditiveBlending} depthWrite={false} />
           </sprite>
         </group>

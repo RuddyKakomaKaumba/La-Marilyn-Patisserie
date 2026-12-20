@@ -41,8 +41,8 @@ export const CAM = new CameraPath([
   { f: 380, pos: [S[1] - 1.85, 3.9, 2.6], look: [S[1], 1.5, 0], fov: 50, focus: 4.0, aperture: 0.9 },
   { f: 448, pos: [S[1] - 1.3, 3.7, 3.0], look: [S[1] + 0.1, 1.5, 0], fov: 50, focus: 4.0, aperture: 0.9 },
   // Poste 3 : on longe le nappage miroir d'un côté à l'autre (parallaxe)
-  { f: 494, pos: [S[2] - 2.1, 2.05, 3.3], look: [S[2] - 0.2, 1.55, 0], fov: 46, focus: 3.3, aperture: 1.1 },
-  { f: 562, pos: [S[2] + 2.0, 2.15, 3.4], look: [S[2] + 0.1, 1.55, 0], fov: 46, focus: 3.3, aperture: 1.1 },
+  { f: 494, pos: [S[2] - 2.3, 2.3, 4.1], look: [S[2] - 0.2, 1.55, 0], fov: 46, focus: 3.3, aperture: 1.1 },
+  { f: 562, pos: [S[2] + 2.2, 2.4, 4.2], look: [S[2] + 0.1, 1.55, 0], fov: 46, focus: 3.3, aperture: 1.1 },
   // Poste 4 : trois-quarts arrière, les buses de velours
   { f: 608, pos: [S[3] + 2.0, 2.6, 3.0], look: [S[3], 1.6, 0], fov: 48, focus: 3.7, aperture: 0.9 },
   { f: 676, pos: [S[3] + 1.5, 2.45, 3.45], look: [S[3] + 0.1, 1.55, 0], fov: 48, focus: 3.8, aperture: 0.9 },
@@ -119,7 +119,7 @@ const Lights: React.FC<{ f: number }> = ({ f }) => {
   // Étincelle (acte 1 dans le conduit, acte 5 au-dessus de la table)
   const u = sparkU(f);
   let sparkP = PIPE.getPoint(Math.min(1, u));
-  let sparkI = f > T.sparkPath[0] - 4 && f < T.switchFlip + 8 ? 2.5 * (1 - smooth((f - T.switchFlip) / 8)) : 0;
+  let sparkI = f > T.sparkPath[0] - 4 && f < T.switchFlip + 8 ? 0.9 * (1 - smooth((f - T.switchFlip) / 8)) : 0;
   if (f >= T.spark[0] - 4) {
     sparkP = finalSparkPos(f);
     sparkI = 3 * smooth((f - T.spark[0] + 4) / 8);
@@ -236,7 +236,7 @@ const StationTitle: React.FC<{ f: number; i: number }> = ({ f, i }) => {
   if (o <= 0) return null;
   const line = smooth((f - s0 - 4) / 18);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1240, height: 330, paddingTop: 60, textAlign: "center", opacity: o, color: "#f6e7c8", textShadow: "0 2px 16px rgba(0,0,0,0.8)", background: "radial-gradient(ellipse 60% 50% at 50% 55%, rgba(12,6,4,0.55), rgba(12,6,4,0))" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1240, height: 330, paddingTop: 60, textAlign: "center", opacity: o, color: "#f6e7c8", textShadow: "0 2px 16px rgba(0,0,0,0.8)", background: "radial-gradient(ellipse 60% 50% at 50% 55%, rgba(12,6,4,0.78), rgba(12,6,4,0))" }}>
       <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 24, letterSpacing: 8, color: "#e3c27e" }}>{`N° ${i + 1}`}</div>
       <div style={{ height: 2, width: 260 * line, margin: "16px auto 18px", background: "linear-gradient(90deg, transparent, #e3c27e, transparent)" }} />
       <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 66, lineHeight: 1.05, transform: `translateY(${(1 - smooth((f - s0) / 18)) * 14}px)` }}>{NAMES[KINDS[i]]}</div>

@@ -47,7 +47,7 @@ export const Post: React.FC<PostParams> = ({ focus, aperture, bloom, exposure, v
     c.addPass(new RenderPass(scene, camera));
     const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.002, maxblur: 0.01 });
     c.addPass(bokeh);
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(size.width / 2, size.height / 2), 0.7, 0.6, 1.25);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(size.width / 2, size.height / 2), 0.4, 0.55, 2.4);
     c.addPass(bloomPass);
     c.addPass(new OutputPass());
     const finish = new ShaderPass(FinishShader);
@@ -82,7 +82,7 @@ export const Post: React.FC<PostParams> = ({ focus, aperture, bloom, exposure, v
     u.focus.value = focus;
     u.aperture.value = aperture * 0.001;
     u.maxblur.value = 0.012;
-    bloomPass.strength = bloom;
+    bloomPass.strength = bloom * 0.55;
     finish.uniforms.uTime.value = f;
     finish.uniforms.uVignette.value = vignette;
     finish.uniforms.uFade.value = fade;

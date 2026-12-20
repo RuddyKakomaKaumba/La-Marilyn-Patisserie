@@ -203,3 +203,24 @@ Tous les sons sont générés par `scripts/buches/build_audio.py`. Il n'y a aucu
 | `npm run buches:image -- --frame=300` | Rend une image isolée |
 
 Le rendu exige l'option `--gl=swangle` (rendu WebGL logiciel), déjà incluse dans les scripts.
+
+## 8. Contrôle qualité et points connus
+
+**Mesures sur l'export final :**
+
+- 1 500 images, 1080 × 1920, 30 i/s, 50,0 s.
+- Son : −14,0 LUFS, crête −0,9 dBFS.
+- Aucune image noire (détection `blackdetect`).
+- Les trois segments de rendu se raccordent sans saut.
+
+La planche du storyboard final se trouve dans `storyboard-buches-2026.jpg`.
+
+**Méthode de contrôle.** La première image d'une session de rendu sous-estime le halo lumineux (bloom). Les images de contrôle sont donc tirées de séquences d'au moins deux images, ou directement de la vidéo.
+
+**Points connus, que je peux reprendre si vous le souhaitez :**
+
+- Un reflet chaud un peu insistant devant l'Écrin, sur la table (38–43 s).
+- Un court plan de transition où le tapis est vide (vers 23,5 s), pendant que la caméra rejoint la grande machine.
+- Les bûches restent volontairement stylisées : rendu temps réel, pas de path tracing.
+
+**Temps de rendu :** environ 57 minutes sur 4 cœurs, sans carte graphique.
