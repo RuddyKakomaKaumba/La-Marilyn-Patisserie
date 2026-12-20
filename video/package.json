@@ -38,8 +38,10 @@
     "buches:image": "remotion still src/index.ts BuchesMuet out/buches-image.jpg --gl=swangle",
     "lutins:cues": "esbuild scripts/lutins/export_cues.mts --bundle --platform=node --format=esm --outfile=out/export_cues_lutins.mjs --log-level=warning && node out/export_cues_lutins.mjs src/lutins/data/cues.json",
     "lutins:son": "npm run lutins:cues && python3 scripts/lutins/build_audio.py",
-    "lutins:render": "remotion render src/index.ts LutinsVertical out/lutins-brut.mp4 --gl=swangle --concurrency=4 && ffmpeg -y -i out/lutins-brut.mp4 -c:v copy -af \"volume=0.3dB,alimiter=limit=0.89:level=disabled\" -c:a aac -b:a 256k -movflags +faststart exports/lutins/la-marilyn-noel-atelier-vertical.mp4",
-    "lutins:couverture": "remotion still src/index.ts CouvertureLutins exports/lutins/la-marilyn-noel-atelier-couverture.jpg --gl=swangle --image-format=jpeg --jpeg-quality=92"
+    "lutins:render": "remotion render src/index.ts LutinsVertical out/lutins-brut.mp4 --gl=swangle --concurrency=4 && ffmpeg -y -i out/lutins-brut.mp4 -c:v copy -af \"volume=1.5dB,alimiter=limit=0.89:level=disabled\" -c:a aac -b:a 256k -movflags +faststart exports/lutins/la-marilyn-noel-atelier-finitions-vertical.mp4",
+    "lutins:couverture": "remotion still src/index.ts CouvertureLutins exports/lutins/la-marilyn-noel-atelier-finitions-couverture.jpg --gl=swangle --image-format=jpeg --jpeg-quality=92",
+    "lutins:qr": "python3 scripts/lutins/make_qr.py",
+    "lutins:test-qr": "python3 scripts/lutins/test_qr.py"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

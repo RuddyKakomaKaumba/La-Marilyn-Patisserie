@@ -12,7 +12,7 @@ import { LOG } from "../buches/Buche";
 import type { Kind } from "../buches/timeline";
 
 export const FPS = 30;
-export const DURATION = 1350;
+export const DURATION = 1440; // 48 s : le clap reste lisible plus de 5 s une fois le QR code affiché
 
 /* ------------------------------------------------------------ implantation */
 export const BELT_Y = 0.42; // dessus du tapis
@@ -60,15 +60,15 @@ export const T = {
   leverGrab: 158,
   leverPull: 171,
   gearKick: 173,
-  title1: [182, 240] as [number, number], // « La magie se prépare » (lettres au rythme des crans)
+  txtMagie: [197, 240] as [number, number], // « LA MAGIE » : lettres posées par l'engrenage, cran par cran
   steam: 226,
+  txtPrep: [242, 286] as [number, number], // « EN PRÉPARATION » : porté par le convoyeur
   belt1: [238, 326] as [number, number], // le tapis amène les quatre plateaux
   hatPuff: 292,
   hatCatch: 306,
   hatBack: 317,
   // S3 — fabrication
   nozzle: [334, 400] as [number, number], // Écrin : perles + crème
-  title2: [348, 414] as [number, number], // « Une touche de douceur »
   pearl: [384, 412] as [number, number], // Lili pose la perle à la pince
   ecrinFinish: [404, 426] as [number, number],
   sieve: [432, 486] as [number, number], // Flocon : tamis, nuage
@@ -91,8 +91,9 @@ export const T = {
   boxFold: 916,
   lid: 934,
   ribbon: 944,
-  bow: 960,
+  bow: 952,
   label: 966,
+  txtShare: [940, 976] as [number, number], // « À PARTAGER » : dévoilé par le ruban violet, chassé par la poussée
   push: 974,
   slide: [978, 1004] as [number, number],
   lastGift: [1008, 1036] as [number, number],
@@ -102,10 +103,10 @@ export const T = {
   stamp: 1080,
   tinkle: 1082,
   reveal: [1102, 1108, 1114, 1120],
-  title3: [1112, 1196] as [number, number], // « Quatre créations à partager »
   wipe: [1194, 1216] as [number, number],
   logo: 1212,
-  end: [1236, 1262, 1280] as [number, number, number],
+  // clap : phrase, CTA, WhatsApp, QR code (immobile dès end[3] + 14 jusqu'à la fin)
+  end: [1226, 1240, 1258, 1268] as [number, number, number, number],
 };
 
 /* --------------------------------------------------------- bûches et tapis */

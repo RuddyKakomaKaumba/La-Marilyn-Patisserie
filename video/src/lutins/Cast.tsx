@@ -13,7 +13,7 @@ import * as THREE from "three";
 import { Elf, PIP, BOLT, LILI, MIRA, Pose } from "./Elf";
 import { bump, clamp01, ease, track, vtrack, walkPath } from "./anim";
 import { BELT_Y, DESK, DISPLAY, LOG_TOP, MACHINE, PILE, ROPE, ST, STAMP_DESK, T, WALK_Y, WALK_Z, logX } from "./layout";
-import { CRANK, LAST_GIFT_SPOT, ROPE_HANDLE_Y, STAMP_SPOT, crankHandle, leverKnob, ticketTex } from "./Set";
+import { CRANK, EcrinGift, LAST_GIFT_SPOT, ROPE_HANDLE_Y, STAMP_SPOT, crankHandle, leverKnob, ticketTex } from "./Set";
 import { M } from "../buches/mats";
 import { satin } from "../buches/Ribbon";
 
@@ -125,25 +125,8 @@ export const lastGiftPos = (f: number): V3 => {
 const LastGift: React.FC<{ f: number }> = ({ f }) => {
   if (f < T.lastGift[0] - 30) return null;
   const p = lastGiftPos(f);
-  return (
-    <group position={p} rotation={[0, 0.4, 0]}>
-      <mesh castShadow>
-        <boxGeometry args={[0.24, 0.18, 0.22]} />
-        <meshPhysicalMaterial color="#7a1422" roughness={0.5} sheen={0.5} sheenColor="#ffffff" />
-      </mesh>
-      <mesh material={satin("#e8c47a")}>
-        <boxGeometry args={[0.245, 0.185, 0.04]} />
-      </mesh>
-      <mesh material={satin("#e8c47a")}>
-        <boxGeometry args={[0.04, 0.185, 0.225]} />
-      </mesh>
-      {[-1, 1].map((k) => (
-        <mesh key={k} position={[k * 0.03, 0.105, 0]} rotation={[Math.PI / 2, 0, k * 0.5]} material={satin("#e8c47a")}>
-          <torusGeometry args={[0.03, 0.01, 8, 18]} />
-        </mesh>
-      ))}
-    </group>
-  );
+  // petit coffret La Marilyn, tenu par son centre
+  return <EcrinGift pos={[p[0], p[1] - 0.065, p[2]]} size={[0.27, 0.13, 0.23]} rot={0.4} />;
 };
 
 /* ------------------------------------------------------------------ Pip */

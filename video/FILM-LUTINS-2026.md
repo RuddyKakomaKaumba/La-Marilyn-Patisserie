@@ -2,6 +2,8 @@
 
 Film d'animation 3D vertical : dans un atelier miniature, quatre lutins préparent les quatre bûches de Noël de La Marilyn.
 
+> **Finitions (décembre 2026)** : coffret blanc à ruban violet, trois interventions typographiques et nouveau clap avec WhatsApp et QR code ; le film passe à 48 s. Le détail est dans `FINITIONS-LUTINS-2026.md`. Les sections 1 à 7 ci-dessous décrivent la version de 45 s (branche `claude/noel-2026-lutins`, commit `5a8d60e`), conservée.
+
 - Format : 1080 × 1920 (9:16), 30 i/s, **45 s**, MP4 H.264 + AAC.
 - Sources : `src/lutins/` (scène, personnages, découpage, typographie), `scripts/lutins/` (son).
 - Fabrication : `npm run lutins:son`, puis `npm run lutins:render` (ou le rendu par tranches décrit plus bas).
@@ -135,3 +137,31 @@ Fichier contrôlé : `exports/lutins/la-marilyn-noel-atelier-vertical.mp4` (non 
 - En 6B, Pip et Bolt masquent une partie des bûches du rang avant.
 - Le plan 1A est volontairement serré sur la machine ; c'est le son qui porte l'accroche.
 - Animations dessinées image par image : ce ne sont pas des simulations physiques.
+
+## 8. Contrôle qualité des finitions (MP4 final de 48 s)
+
+Fichier contrôlé : `exports/lutins/la-marilyn-noel-atelier-finitions-vertical.mp4`.
+
+**Mesures** :
+- 1080 × 1920, 30 i/s, 1440 images, 48,0 s, 65 Mo ;
+- −14,8 LUFS, crête −0,4 dBTP ;
+- aucune image noire ;
+- raccords des trois tranches de rendu (479/480, 959/960) invisibles.
+
+| # | Point demandé | Résultat |
+| --- | --- | --- |
+| 1 | Boîtes fidèles au coffret La Marilyn | Coffret rectangulaire entièrement blanc, couvercle aimanté débordant, aucune inscription ; mêmes coffrets au pied du sapin et pour le dernier paquet. |
+| 2 | Rubans violets | Satin violet profond (`#4a1a9e`) sur les quatre coffrets, les cadeaux du sapin, le dernier paquet et le ruban typographique ; plus aucun ruban doré sur les paquets. |
+| 3 | Logo officiel | Fichier d'origine inchangé (aucune modification Git), mis à l'échelle sans déformation sur un médaillon ivoire. |
+| 4 | Fluidité des animations typographiques | Vérifiée image par image. Le pivot des lettres de « LA MAGIE » a été réduit après un premier rendu, où les lettres se chevauchaient en vol. |
+| 5 | Durée des mots à l'écran | 1,3 à 1,5 s chacun ; trois mots au total ; aucun sur les plans de fabrication et de révélation. |
+| 6 | Lisibilité du numéro WhatsApp | 54 px, gras, bordeaux très foncé sur blanc ; lisible à la taille d'un écran de téléphone (image réduite à 390 px de large). |
+| 7 | QR code réellement décodé | OK avec OpenCV et zxing-cpp sur trois images du MP4 final, y compris en photo d'écran simulée (voir `FINITIONS-LUTINS-2026.md`). |
+| 8 | Lisibilité sur téléphone | Toutes les images clés vérifiées réduites à 390 px de large ; contenu utile entre 222 et 1 600 px de hauteur. |
+| 9 | Synchronisation sonore | Tintements sur les verrouillages de lettres, satin sur le ruban, nœud, impact du CTA, apparition du QR ; cadence finale sans coupure. |
+| 10 | Film complet | Storyboard `storyboard-lutins-2026-finitions.jpg` (une image du MP4 final par plan). Les trois mots se lisent comme une phrase qui suit l'histoire, et le clap transforme la fin en invitation à commander. |
+
+**Limites** :
+- le test du QR code est une simulation logicielle, pas un essai avec un vrai téléphone ;
+- le nœud est stylisé (boucles pleines), et le coffret est plus allongé que l'Écrin réel pour contenir une bûche ;
+- au début du plan 5C, la fin du ruban « À PARTAGER » sort encore de l'image pendant 4 images, en même temps que la poussée du paquet.

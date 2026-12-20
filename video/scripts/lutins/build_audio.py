@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bande-son originale de « La Marilyn : Noël se prépare à l'atelier » (45 s).
+Bande-son originale de « La Marilyn : Noël se prépare à l'atelier » (48 s).
 
 Tout est synthétisé ici (aucun échantillon, aucune musique existante) :
   - musique : berceuse de boîte à musique (Pip somnole) coupée net par le
@@ -41,7 +41,7 @@ CUES = json.load(open(os.path.join(ROOT, "src", "lutins", "data", "cues.json")))
 C = CUES["T"]
 FPS = CUES["fps"]
 SR = 48000
-TOTAL = CUES["duration"] / FPS  # 45 s
+TOTAL = CUES["duration"] / FPS  # 48 s
 OUT = os.path.join(ROOT, "public", "lutins", "audio")
 rng = np.random.default_rng(2512)
 add = T.add
@@ -164,6 +164,19 @@ def music():
     add(rhythm, N.timpani(29, 0.9), t0)
     for st, m in HOOK[0]:
         add(soft, A.bell(m + 12, 0.5, 0.36), t0 + BAR + st * STEP, 1.0, 0.25)
+    # 6) Le clap reste à l'écran : accent du CTA, nappe tenue, puis cadence
+    #    plagale (si bémol → fa) et dernier arpège de célesta qui s'éteint.
+    t_cta = s(C["end"][1])
+    add(rhythm, N.timpani(29, 0.55), t_cta)
+    add(soft, N.brass([53, 57, 60, 65], 0.5), t_cta)
+    t_iv = s(C["end"][3]) + 0.9
+    add(soft, A.pad([50, 58, 62, 65, 70], 2.2, 0.7, attack=0.5, release=1.2, bright=1600), t_iv)
+    add(soft, N.choir([62, 65, 70], 2.0, 0.55), t_iv)
+    t_i = t_iv + 1.6
+    add(soft, A.pad([41, 53, 57, 60, 65, 69], TOTAL - t_i + 0.5, 0.8, attack=0.4, release=2.5, bright=1500), t_i)
+    add(soft, N.choir([65, 69, 72], 3.0, 0.5), t_i)
+    for i, m in enumerate([77, 81, 84, 89, 93]):
+        add(soft, A.bell(m, 1.6, 0.3 - 0.03 * i), t_i + 0.35 + i * 0.16, 1.0, (i - 2) * 0.2)
     # ducking sous la grosse caisse
     n = len(soft)
     duck = np.ones(n)
@@ -176,7 +189,7 @@ def music():
     rhythm = A.reverb(rhythm, 0.9, 0.08, seed=5)
     mix = A.hp(soft + rhythm, 35)
     t = np.arange(len(mix)) / SR
-    mix *= np.clip((TOTAL - 0.2 - t) / 3.0, 0, 1)[:, None] ** 1.4
+    mix *= np.clip((TOTAL - 0.15 - t) / 2.6, 0, 1)[:, None] ** 1.4
     mix = mix[: int(TOTAL * SR)]
     mix = np.tanh(mix * 1.25) / np.tanh(1.25)
     return mix / np.abs(mix).max() * 0.9
@@ -282,6 +295,16 @@ def sfx():
     add(out, slide(0.45, 600, 1600, 0.6), s(C["hatPuff"] + 2))
     add(out, X.pop(0.8), s(C["hatCatch"]))
     add(out, X.thump(0.3), s(C["hatBack"]))
+    # Typographie 1 : « LA MAGIE », chaque lettre se verrouille sur un cran
+    a, b = C["txtMagie"]
+    for k in range(7):
+        add(out, tink(int([91, 93, 96, 98, 100, 101, 103][k]), 0.45), s(a + 3 * k + 4), 1.0, -0.3 + k * 0.1)
+    add(out, B.whoosh(0.45, 1800, 500, 0.45), s(b - 10))
+    # Typographie 2 : « EN PRÉPARATION », arrive et repart avec le tapis
+    a, b = C["txtPrep"]
+    add(out, B.whoosh(0.55, 400, 2200, 0.55), s(a) - 0.05)
+    add(out, X.tick(0.6, 0.8), s(a + 16))
+    add(out, B.whoosh(0.45, 600, 2600, 0.5), s(b - 12))
     # S3 — fabrication
     a, b = C["nozzle"]
     add(out, X.whir(s(b - a) + 0.5, 120, 200, 0.9), s(a))
@@ -334,7 +357,12 @@ def sfx():
         add(out, X.thump(0.45), s(C["lid"] + d + 9), 1.0, (i - 1.5) * 0.3)
         add(out, X.ribbon_rustle(0.5), s(C["ribbon"] + d))
         add(out, X.pop(0.4), s(C["bow"] + d))
-        add(out, tink(100, 0.3), s(C["label"] + d))
+    # Typographie 3 : « À PARTAGER », le ruban de satin traverse l'écran
+    a, b = C["txtShare"]
+    add(out, X.ribbon_rustle(0.6) * 1.2, s(a))
+    add(out, B.whoosh(0.5, 500, 3000, 0.5), s(a) + 0.05)
+    add(out, tink(98, 0.5), s(C["bow"] + 8) + 0.05)
+    add(out, B.whoosh(0.35, 700, 2400, 0.55), s(b - 9))
     add(out, B.creak(0.4, 0.5), s(C["push"]))
     add(out, B.whoosh(s(C["slide"][1] - C["slide"][0]) + 0.2, 300, 2500, 1.0), s(C["slide"][0]))
     add(out, X.roll(0.9, 0.6), s(C["slide"][0]))
@@ -353,6 +381,19 @@ def sfx():
     add(out, B.whoosh(0.8, 300, 5000, 0.9), s(C["wipe"][0]))
     add(out, X.ribbon_rustle(0.7) * 1.3, s(C["wipe"][0] + 4))
     add(out, X.final_tinkle(), s(C["logo"]))
+    # Clap : CTA, WhatsApp, QR code
+    e = C["end"]
+    add(out, tink(96, 0.4), s(e[0]))
+    add(out, B.whoosh(0.3, 300, 1800, 0.6), s(e[1]) - 0.2)
+    add(out, X.thump(1.1), s(e[1]))
+    add(out, X.clunk(0.5), s(e[1]))
+    add(out, X.thump(0.7), s(e[1] + 3))
+    add(out, X.sparkle(5, 0.5), s(e[1] + 12))
+    add(out, X.pop(0.6), s(e[2]))
+    add(out, tink(101, 0.35), s(e[2]) + 0.08)
+    for k in range(6):
+        add(out, X.tick(0.35, 1.0), s(e[3]) + k * 0.07, 1.0, (k - 2.5) * 0.1)
+    add(out, A.bell(101, 0.8, 0.4), s(e[3] + 14))
     out = out[: int(TOTAL * SR)]
     out = out / np.abs(out).max()
     # compression douce : les petits bruits (perles, pas, rubans) passent devant

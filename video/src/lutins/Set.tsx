@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { Buche, LOG } from "../buches/Buche";
 import { M } from "../buches/mats";
 import { Gear } from "../buches/World";
-import { Gift, Tree } from "../buches/Room";
+import { Tree } from "../buches/Room";
 import { satin } from "../buches/Ribbon";
 import { beltTex, radial } from "../buches/tex";
 import { rng } from "../buches/lib";
@@ -825,28 +825,123 @@ const Mist: React.FC<{ f: number; level: number }> = ({ f, level }) => {
 };
 
 /* ----------------------------------------------------------- emballage */
-/** Avancement de l'emballage de la bûche i : parois, couvercle, ruban, nœud, étiquette. */
+/*
+ * Le coffret s'inspire de l'Écrin gourmand La Marilyn (photos du site,
+ * public/images/ecrin) : boîte rectangulaire entièrement blanche, couvercle
+ * aimanté légèrement débordant qui se rabat depuis l'arrière, ruban de satin
+ * violet profond noué en nœud sur la face avant. Aucune inscription.
+ */
+export const ECRIN_VIOLET = "#4a1a9e";
+let whiteMat: THREE.MeshPhysicalMaterial | null = null;
+export const ecrinWhite = () =>
+  (whiteMat ??= new THREE.MeshPhysicalMaterial({ color: "#ebe8e3", roughness: 0.5, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ffffff"), clearcoat: 0.12, clearcoatRoughness: 0.5 }));
+
+/** Avancement de l'emballage de la bûche i : parois, couvercle, ruban, nœud. */
 export function boxState(i: number, f: number) {
   const d = (3 - i) * 4;
+  const lidT = clamp01((f - T.lid - d) / 10);
+  const settleT = f - T.lid - d - 10;
   return {
     walls: sm((f - T.boxFold - d) / 16),
-    lid: clamp01((f - T.lid - d) / 9),
-    ribbon: sm((f - T.ribbon - d) / 14),
+    /** 1 = couvercle grand ouvert, 0 = fermé (rebond amorti à la fermeture). */
+    lidOpen: 1 - ease(lidT, "i") + (settleT > 0 ? Math.exp(-settleT / 3.5) * Math.abs(Math.sin(settleT * 0.9)) * 0.035 : 0),
+    ribbon: sm((f - T.ribbon - d) / 12),
     bow: springAt(f, T.bow + d, 14),
-    label: springAt(f, T.label + d, 18),
   };
 }
 const BOX = { w: LOG.len + 0.26, h: 0.78, d: LOG.r * 2 + 0.28 };
-const boxMat = () => M.burgundyLacquer();
+const LID = { over: 0.025, t: 0.03, lip: 0.2 };
+
+/** Géométries du nœud (boucle en goutte évidée, pan à bout en V), mises en cache par taille. */
+const bowGeoCache = new Map<number, { loop: THREE.ExtrudeGeometry; tail: THREE.ExtrudeGeometry }>();
+const bowGeo = (r: number) => {
+  let g = bowGeoCache.get(r);
+  if (!g) {
+    const L = 2.3 * r;
+    const loop = new THREE.Shape();
+    loop.moveTo(0, 0.28 * r);
+    loop.bezierCurveTo(0.55 * L, 1.15 * r, 1.12 * L, 0.95 * r, 1.04 * L, 0);
+    loop.bezierCurveTo(1.12 * L, -0.85 * r, 0.55 * L, -0.95 * r, 0, -0.28 * r);
+    loop.closePath();
+    const hole = new THREE.Path();
+    hole.moveTo(0.42 * L, 0.06 * r);
+    hole.bezierCurveTo(0.62 * L, 0.42 * r, 0.84 * L, 0.38 * r, 0.82 * L, 0);
+    hole.bezierCurveTo(0.84 * L, -0.3 * r, 0.62 * L, -0.34 * r, 0.42 * L, -0.05 * r);
+    hole.closePath();
+    void hole; // boucle pleine : plus lisible à cette taille
+    const w = 0.5 * r;
+    const Lt = 1.45 * r;
+    const tail = new THREE.Shape();
+    tail.moveTo(-w / 2, 0);
+    tail.lineTo(w / 2, 0);
+    tail.lineTo(w / 2 + 0.12 * r, -Lt);
+    tail.lineTo(0.06 * r, -Lt + 0.3 * r);
+    tail.lineTo(-w / 2 + 0.1 * r, -Lt - 0.06 * r);
+    tail.closePath();
+    const opts = { depth: 0.004, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.005, bevelSegments: 3, curveSegments: 28 };
+    g = { loop: new THREE.ExtrudeGeometry(loop, opts), tail: new THREE.ExtrudeGeometry(tail, opts) };
+    bowGeoCache.set(r, g);
+  }
+  return g;
+};
+
+/** Nœud de satin vu de face : deux boucles, le nœud central, deux pans. */
+export const SatinBow: React.FC<{ r: number; k?: number }> = ({ r, k = 1 }) => {
+  const g = bowGeo(r);
+  return (
+    <group scale={k}>
+      {[-1, 1].map((side) => (
+        <group key={side} rotation={[0.38, side * 0.28, side * 0.3]} scale={[side, 1, 1]}>
+          <mesh geometry={g.loop} material={satin(ECRIN_VIOLET)} castShadow />
+        </group>
+      ))}
+      {[-1, 1].map((side) => (
+        <group key={side} position={[side * r * 0.12, -r * 0.1, -0.006]} rotation={[0.08, side * 0.2, side * 0.36]}>
+          <mesh geometry={g.tail} material={satin(ECRIN_VIOLET)} castShadow />
+        </group>
+      ))}
+      <mesh position={[0, 0, 0.012]} scale={[0.95, 0.95, 0.38]} material={satin(ECRIN_VIOLET)} castShadow>
+        <sphereGeometry args={[r * 0.34, 20, 14]} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Coffret fermé (dernier cadeau, cadeaux au pied du sapin). Nœud sur la face +z. */
+export const EcrinGift: React.FC<{ pos: [number, number, number]; size: [number, number, number]; rot?: number }> = ({ pos, size, rot = 0 }) => {
+  const [w, h, d] = size;
+  const lip = h * 0.3;
+  const r = Math.min(w, h) * 0.16;
+  return (
+    <group position={[pos[0], pos[1], pos[2]]} rotation={[0, rot, 0]}>
+      <mesh position={[0, (h - lip) / 2, 0]} material={ecrinWhite()} castShadow receiveShadow>
+        <boxGeometry args={[w, h - lip, d]} />
+      </mesh>
+      {/* couvercle débordant */}
+      <mesh position={[0, h - lip / 2, 0]} material={ecrinWhite()} castShadow receiveShadow>
+        <boxGeometry args={[w + 0.012, lip, d + 0.012]} />
+      </mesh>
+      <mesh position={[0, h / 2, d / 2 + 0.008]} material={satin(ECRIN_VIOLET)}>
+        <boxGeometry args={[r * 0.55, h, 0.004]} />
+      </mesh>
+      <group position={[0, h - lip, d / 2 + 0.014]}>
+        <SatinBow r={r} />
+      </group>
+    </group>
+  );
+};
+
 const PackBox: React.FC<{ f: number; i: number }> = ({ f, i }) => {
   const s = boxState(i, f);
   if (s.walls <= 0.001) return null;
   const by = -LOG.r * LOG.sy - 0.024; // base (dessus du tapis) en repère bûche
-  const lidY = by + BOX.h + (1 - ease(s.lid, "i")) * 1.4;
-  const lidSettle = s.lid >= 1 ? Math.exp(-(f - T.lid - (3 - i) * 4 - 9) / 4) * Math.sin((f - T.lid - (3 - i) * 4 - 9) * 1.4) * 0.02 : 0;
+  const W = BOX.w + LID.over * 2;
+  const D = BOX.d + LID.over * 2;
+  const seam = by + BOX.h - LID.lip; // bas du rabat : c'est là que le nœud se noue
+  const rib = 0.075;
   return (
     <group>
-      {/* parois qui se déplient du plateau */}
+      {/* parois qui se déplient du plateau (le couvercle est solidaire de la paroi arrière) */}
       {[
         [0, BOX.d / 2, 0],
         [0, -BOX.d / 2, Math.PI],
@@ -858,62 +953,48 @@ const PackBox: React.FC<{ f: number; i: number }> = ({ f, i }) => {
         return (
           <group key={k} position={[dx, by, dz]} rotation={[0, ry, 0]}>
             <group rotation={[ang, 0, 0]}>
-              <mesh position={[0, BOX.h / 2, 0]} material={boxMat()} castShadow receiveShadow>
+              <mesh position={[0, BOX.h / 2, 0]} material={ecrinWhite()} castShadow receiveShadow>
                 <boxGeometry args={[len, BOX.h, 0.02]} />
               </mesh>
-              <mesh position={[0, BOX.h * 0.86, 0.012]} material={M.gold()}>
-                <boxGeometry args={[len, 0.02, 0.004]} />
-              </mesh>
+              {k === 1 && (
+                <group position={[0, BOX.h, -0.01]} rotation={[1.95 * s.lidOpen, 0, 0]}>
+                  {/* dessus du couvercle */}
+                  <mesh position={[0, LID.t / 2, -D / 2 + LID.over]} material={ecrinWhite()} castShadow receiveShadow>
+                    <boxGeometry args={[W, LID.t, D]} />
+                  </mesh>
+                  {/* rabat avant aimanté */}
+                  <mesh position={[0, LID.t - LID.lip / 2, -D + LID.over]} material={ecrinWhite()} castShadow receiveShadow>
+                    <boxGeometry args={[W, LID.lip, 0.022]} />
+                  </mesh>
+                  {/* rabats latéraux */}
+                  {[-1, 1].map((sd) => (
+                    <mesh key={sd} position={[(sd * W) / 2, LID.t - LID.lip / 2, -D / 2 + LID.over]} material={ecrinWhite()} castShadow>
+                      <boxGeometry args={[0.022, LID.lip, D]} />
+                    </mesh>
+                  ))}
+                </group>
+              )}
             </group>
           </group>
         );
       })}
-      {s.lid > 0 && (
-        <group position={[0, lidY + lidSettle, 0]}>
-          <mesh material={boxMat()} castShadow>
-            <boxGeometry args={[BOX.w + 0.05, 0.08, BOX.d + 0.05]} />
-          </mesh>
-          {/* rubans croisés qui s'étirent */}
-          {s.ribbon > 0 && (
-            <>
-              <mesh position={[0, 0.045, 0]} scale={[s.ribbon, 1, 1]} material={satin("#e8c47a")}>
-                <boxGeometry args={[BOX.w + 0.06, 0.006, 0.09]} />
-              </mesh>
-              <mesh position={[0, 0.045, 0]} scale={[1, 1, s.ribbon]} material={satin("#e8c47a")}>
-                <boxGeometry args={[0.09, 0.006, BOX.d + 0.06]} />
-              </mesh>
-            </>
-          )}
-          {s.bow > 0 &&
-            [-1, 1].map((k) => (
-              <mesh key={k} position={[k * 0.08 * s.bow, 0.09, 0]} rotation={[Math.PI / 2, 0, k * 0.5]} scale={s.bow} material={satin("#e8c47a")} castShadow>
-                <torusGeometry args={[0.07, 0.022, 10, 24]} />
-              </mesh>
-            ))}
-        </group>
-      )}
+      {/* ruban de satin violet : il descend du couvercle et remonte de la base jusqu'au nœud */}
       {s.ribbon > 0 && (
         <>
-          <mesh position={[0, by + BOX.h / 2, BOX.d / 2 + 0.006]} scale={[1, s.ribbon, 1]} material={satin("#e8c47a")}>
-            <boxGeometry args={[0.09, BOX.h, 0.004]} />
+          <mesh position={[0, seam + ((LID.lip + LID.t) * s.ribbon) / 2, BOX.d / 2 + LID.over + 0.026]} material={satin(ECRIN_VIOLET)}>
+            <boxGeometry args={[rib, (LID.lip + LID.t) * s.ribbon + 0.01, 0.006]} />
           </mesh>
-          <mesh position={[BOX.w / 2 + 0.006, by + BOX.h / 2, 0]} scale={[1, s.ribbon, 1]} material={satin("#e8c47a")}>
-            <boxGeometry args={[0.004, BOX.h, 0.09]} />
+          <mesh position={[0, seam - ((seam - by) * s.ribbon) / 2, BOX.d / 2 + 0.008]} material={satin(ECRIN_VIOLET)}>
+            <boxGeometry args={[rib, (seam - by) * s.ribbon + 0.01, 0.006]} />
+          </mesh>
+          <mesh position={[0, by + BOX.h + LID.t + 0.004, BOX.d / 2 + LID.over + 0.02 - 0.12 * s.ribbon]} material={satin(ECRIN_VIOLET)}>
+            <boxGeometry args={[rib, 0.006, 0.24 * s.ribbon + 0.01]} />
           </mesh>
         </>
       )}
-      {/* étiquette suspendue au ruban */}
-      {s.label > 0.01 && (
-        <group position={[0.22, by + BOX.h + 0.05, BOX.d / 2 + 0.02]} rotation={[0, 0, Math.sin((f - T.label) * 0.25) * 0.25 * Math.exp(-(f - T.label) / 30)]} scale={s.label}>
-          <mesh position={[0, -0.14, 0]} material={M.cream()} castShadow>
-            <boxGeometry args={[0.16, 0.2, 0.006]} />
-          </mesh>
-          <mesh position={[0, -0.14, 0.004]} material={M.gold()}>
-            <ringGeometry args={[0.045, 0.055, 24]} />
-          </mesh>
-          <mesh position={[0, -0.02, 0]} material={M.iron()}>
-            <cylinderGeometry args={[0.002, 0.002, 0.08, 4]} />
-          </mesh>
+      {s.bow > 0.01 && (
+        <group position={[0, seam, BOX.d / 2 + LID.over + 0.036]} rotation={[0, 0, Math.sin((f - T.bow) * 0.5) * 0.06 * Math.exp(-(f - T.bow) / 10)]}>
+          <SatinBow r={0.11} k={s.bow} />
         </group>
       )}
     </group>
@@ -952,14 +1033,16 @@ const Chute: React.FC = () => {
   );
 };
 
-const GIFTS: { p: [number, number, number]; s: [number, number, number]; paper: string; ribbon: string; rot: number }[] = [
-  { p: [PILE.x + 0.55, 0, PILE.z - 0.5], s: [0.5, 0.42, 0.45], paper: "#7a1422", ribbon: "#e8c47a", rot: 0.3 },
-  { p: [PILE.x + 1.15, 0, PILE.z - 0.2], s: [0.4, 0.3, 0.4], paper: "#1f5a3c", ribbon: "#f3e6cf", rot: -0.4 },
-  { p: [PILE.x + 0.3, 0, PILE.z - 1.1], s: [0.62, 0.5, 0.5], paper: "#efe2c8", ribbon: "#7a1422", rot: 0.1 },
-  { p: [PILE.x + 1.3, 0, PILE.z - 0.95], s: [0.36, 0.55, 0.36], paper: "#d9b35f", ribbon: "#7a1422", rot: 0.6 },
-  { p: [PILE.x + 0.85, 0.42, PILE.z - 0.55], s: [0.3, 0.26, 0.3], paper: "#1f5a3c", ribbon: "#e8c47a", rot: -0.2 },
+// Au pied du sapin : des coffrets La Marilyn déjà prêts (blancs, nœud violet).
+const GIFTS: { p: [number, number, number]; s: [number, number, number]; rot: number }[] = [
+  { p: [PILE.x + 0.55, 0, PILE.z - 0.5], s: [0.52, 0.22, 0.44], rot: 0.3 },
+  { p: [PILE.x + 1.15, 0, PILE.z - 0.2], s: [0.42, 0.17, 0.38], rot: -0.4 },
+  { p: [PILE.x + 0.3, 0, PILE.z - 1.1], s: [0.62, 0.26, 0.5], rot: 0.1 },
+  { p: [PILE.x + 1.3, 0, PILE.z - 0.95], s: [0.4, 0.2, 0.36], rot: 0.6 },
+  { p: [PILE.x + 1.25, 0.2, PILE.z - 0.95], s: [0.32, 0.15, 0.3], rot: 0.45 },
+  { p: [PILE.x + 0.3, 0.26, PILE.z - 1.1], s: [0.46, 0.2, 0.4], rot: -0.15 },
 ];
-export const LAST_GIFT_SPOT: [number, number, number] = [PILE.x + 0.62, 0.68, PILE.z - 0.52];
+export const LAST_GIFT_SPOT: [number, number, number] = [PILE.x + 0.62, 0.29, PILE.z - 0.52]; // centre du coffret posé sur la pile
 
 /* ---------------------------------------------------- présentoir final */
 /** Projecteur avec cible (dans le repère local du parent). */
@@ -1106,7 +1189,7 @@ export const Set: React.FC<{ f: number; zone?: "all" | "start" | "line" | "end" 
         <>
           <Chute />
           {GIFTS.map((g, k) => (
-            <Gift key={k} pos={g.p} size={g.s} paper={g.paper} ribbon={g.ribbon} rot={g.rot} />
+            <EcrinGift key={k} pos={g.p} size={g.s} rot={g.rot} />
           ))}
           <Tree f={f} level={treeLevel(f)} scale={1.15} pos={[TREE.x, 0, TREE.z]} />
           {treeLevel(f) > 0.01 && <pointLight position={[TREE.x, 1.6, TREE.z + 1.3]} intensity={3 * treeLevel(f)} distance={6} decay={1.4} color="#ffc070" />}
