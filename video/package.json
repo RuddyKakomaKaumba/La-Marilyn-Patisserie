@@ -30,13 +30,22 @@
     "noel:couverture": "remotion still src/index.ts CouvertureNoel exports/noel/la-marilyn-noel-2026-couverture.jpg --image-format=jpeg --jpeg-quality=92",
     "noel:musique": "python3 scripts/noel/build_music.py",
     "noel:photos": "python3 scripts/noel/prepare.py",
-    "noel:apercu": "node scripts/preview.mjs NoelVertical 40,250,500,620,700,860,1040 0.35 && python3 scripts/sheet.py NoelVertical out/apercu-noel.jpg 7"
+    "noel:apercu": "node scripts/preview.mjs NoelVertical 40,250,500,620,700,860,1040 0.35 && python3 scripts/sheet.py NoelVertical out/apercu-noel.jpg 7",
+    "buches:cues": "esbuild scripts/buches/export_cues.mts --bundle --platform=node --format=esm --outfile=out/export_cues.mjs --log-level=warning && node out/export_cues.mjs src/buches/data/cues.json",
+    "buches:son": "npm run buches:cues && python3 scripts/buches/build_audio.py",
+    "buches:render": "remotion render src/index.ts BuchesVertical out/buches-brut.mp4 --gl=swangle --concurrency=4 && ffmpeg -y -i out/buches-brut.mp4 -c:v copy -af \"volume=0.3dB,alimiter=limit=0.89:level=disabled\" -c:a aac -b:a 256k -movflags +faststart exports/buches/la-marilyn-secret-des-fetes-vertical.mp4",
+    "buches:couverture": "remotion still src/index.ts CouvertureBuches exports/buches/la-marilyn-secret-des-fetes-couverture.jpg --gl=swangle --image-format=jpeg --jpeg-quality=92",
+    "buches:image": "remotion still src/index.ts BuchesMuet out/buches-image.jpg --gl=swangle"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.542",
+    "@remotion/three": "^4.0.542",
+    "@types/three": "^0.171.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.542"
+    "remotion": "^4.0.542",
+    "three": "^0.171.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
